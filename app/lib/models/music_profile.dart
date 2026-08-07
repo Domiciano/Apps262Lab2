@@ -1,7 +1,4 @@
-/// The object that gets filled in step by step during onboarding.
-///
-/// Every screen receives it as an argument, adds its own data with [copyWith]
-/// and pushes it to the next one. This file is already done.
+/// Profile filled in step by step during the onboarding.
 class MusicProfile {
   final String email;
   final String name;
@@ -21,9 +18,6 @@ class MusicProfile {
     this.coverUrl = '',
   });
 
-  /// Returns a copy of the profile, changing only the fields you pass.
-  ///
-  ///     final updated = profile.copyWith(mood: 'Chill');
   MusicProfile copyWith({
     String? email,
     String? name,

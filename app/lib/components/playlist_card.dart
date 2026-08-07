@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'playlist_cover.dart';
 
-/// Horizontal card with the cover, name and mood of a playlist.
+/// Horizontal row with the cover, name and mood of a playlist.
 class PlaylistCard extends StatelessWidget {
   const PlaylistCard({
     super.key,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Centered circular avatar with the initial, the name and the @username.
+/// Avatar with the initial, the name and the @username.
 class ProfileHeader extends StatelessWidget {
   const ProfileHeader({
     super.key,

@@ -4,7 +4,7 @@ Lo que hay en el proyecto de partida y lo que vas a necesitar para completarlo.
 
 ---
 
-## 1. Componentes propios (`lib/widgets/`)
+## 1. Componentes (`lib/components/`)
 
 Los 13 vienen hechos. Tu trabajo es ensamblarlos.
 
@@ -130,5 +130,4 @@ El `?` significa "puede venir sin valor".
 | `Color` / `IconData` | colores de `AppColors` e iconos de `Icons` |
 | `Size` | lo devuelve `preferredSize` de `AppTopBar` |
 | `PreferredSizeWidget` | lo implementa `AppTopBar` para poder ir en el `appBar` del `Scaffold` |
-| `Route<dynamic>` | el parámetro del predicado de `pushNamedAndRemoveUntil` |
 | `Future<void>` | lo devuelve el método `async` que espera el resultado del editor |

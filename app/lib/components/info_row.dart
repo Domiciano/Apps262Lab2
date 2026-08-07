@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// A single "label on the left, value on the right" line.
-/// Used in the onboarding summary and in the profile tab.
+/// Row with a label on the left and a value on the right.
 class InfoRow extends StatelessWidget {
   const InfoRow({super.key, required this.label, required this.value});
 

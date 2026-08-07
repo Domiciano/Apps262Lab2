@@ -2,22 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// A text field with its label on top.
-///
-/// It is a [StatefulWidget] because it has to OWN its
-/// [TextEditingController]:
-///
-/// - The controller lives in the [State], not inside `build()`. The State
-///   survives widget rebuilds, so the typed text is not lost when the tree is
-///   repainted (for example, when the screen holding it calls `setState`).
-/// - Since the component created it, the component releases it in [dispose].
-///   Otherwise every field that disappears would leak memory.
-///
-///     LabeledTextField(
-///       label: 'Artista favorito',
-///       hint: 'Bad Bunny',
-///       onChanged: (value) => _artist = value,
-///     )
+/// Text field with its label on top. Owns its TextEditingController.
 class LabeledTextField extends StatefulWidget {
   const LabeledTextField({
     super.key,
@@ -28,19 +13,14 @@ class LabeledTextField extends StatefulWidget {
     this.icon,
   });
 
-  /// Text shown above the field.
   final String label;
 
-  /// Grey text shown while the field is empty.
   final String hint;
 
-  /// Called with the full value every time the user types.
   final Function(String) onChanged;
 
-  /// When true the text is masked with dots (for passwords).
   final bool isPassword;
 
-  /// Optional icon on the left, inside the field.
   final IconData? icon;
 
   @override

@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
 /// Icesi Beats color palette.
-///
-/// This file is already done. You don't need to change it.
 class AppColors {
   static const background = Color(0xFF121212);
   static const surface = Color(0xFF1E1E1E);

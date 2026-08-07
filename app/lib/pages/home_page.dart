@@ -1,21 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../components/highlight_card.dart';
+import '../components/playlist_card.dart';
+import '../components/section_title.dart';
 import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
-import '../widgets/highlight_card.dart';
-import '../widgets/playlist_card.dart';
-import '../widgets/section_title.dart';
 
-/// EXAMPLE PAGE — already solved. This is the template for the other two.
-///
-/// A Page is NOT a Screen:
-///
-/// - It has NO [Scaffold], no AppBar, no BottomNavigationBar. It lives inside
-///   the `body` of the Scaffold of the Screen hosting it (here, MainScreen).
-/// - Its root widget is a regular layout: [SingleChildScrollView] or [Column].
-/// - You never navigate to it with Navigator: it shows up when the
-///   BottomNavigationBar index changes.
-/// - It receives what it needs through its constructor, like any component.
+/// Page of the Inicio tab.
 class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.profile});
 

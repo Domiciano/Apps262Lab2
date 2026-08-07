@@ -2,18 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Top bar of the main screen: the brand mark plus the title of the tab
-/// currently showing.
-///
-/// It implements [PreferredSizeWidget] because that is what a [Scaffold]
-/// requires from anything handed to its `appBar`. The Scaffold needs to know
-/// how tall the bar is BEFORE laying out the body, and a plain widget cannot
-/// answer that. That is the whole job of [preferredSize].
-///
-///     Scaffold(
-///       appBar: AppTopBar(title: 'Inicio'),
-///       body: ...,
-///     )
+/// Top bar with the brand mark and the title of the active tab.
 class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
   const AppTopBar({super.key, required this.title});
 

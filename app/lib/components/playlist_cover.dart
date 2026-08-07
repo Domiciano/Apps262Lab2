@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Square showing a playlist cover.
-///
-/// If [url] is empty or the image fails to load, it shows a music note icon
-/// instead of blowing up.
+/// Square playlist cover. Falls back to an icon if the URL fails.
 class PlaylistCover extends StatelessWidget {
   const PlaylistCover({super.key, this.url, this.size = 64});
 
@@ -19,9 +16,6 @@ class PlaylistCover extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      // The rounded corners live in the decoration, and `clipBehavior` makes
-      // the image respect them. Image.network has no borderRadius of its own.
-      // The background color doubles as the placeholder backdrop.
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.field,

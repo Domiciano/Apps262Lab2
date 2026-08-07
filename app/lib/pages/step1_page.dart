@@ -1,24 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../components/labeled_text_field.dart';
+import '../components/primary_button.dart';
+import '../components/step_header.dart';
 import '../models/music_profile.dart';
-import '../widgets/labeled_text_field.dart';
-import '../widgets/primary_button.dart';
-import '../widgets/step_header.dart';
 
-/// EXAMPLE PAGE — already solved. This is the template you will repeat in
-/// steps 2 and 3.
-///
-/// The pattern of every step is always the same:
-///
-///   1. RECEIVE the profile through the constructor.
-///   2. COMPLETE it with what the user types here, using `copyWith`.
-///   3. REPORT it back to the host Screen through [onContinue].
-///
-/// It is a Page, so it has NO [Scaffold] and no AppBar: those belong to
-/// [OnboardingScreen], the Screen hosting it.
-///
-/// It is a [StatefulWidget] because it has to remember what the user is
-/// typing while the page is on screen.
+/// Onboarding step 1: name and username.
 class Step1Page extends StatefulWidget {
   const Step1Page({
     super.key,
@@ -26,10 +13,8 @@ class Step1Page extends StatefulWidget {
     required this.onContinue,
   });
 
-  /// The profile as it comes from the host Screen.
   final MusicProfile profile;
 
-  /// Called with the completed profile when the user presses "Continuar".
   final Function(MusicProfile) onContinue;
 
   @override
@@ -48,13 +33,11 @@ class _Step1PageState extends State<Step1Page> {
       return;
     }
 
-    // 2. Add this step's data to the profile that arrived.
     final updated = widget.profile.copyWith(
       name: _name,
       username: _username,
     );
 
-    // 3. Hand it back to the Screen, which stores it and moves forward.
     widget.onContinue(updated);
   }
 
