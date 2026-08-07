@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 
+import 'screens/editar_perfil_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/paso1_screen.dart';
+import 'screens/paso2_screen.dart';
+import 'screens/paso3_screen.dart';
+import 'screens/resumen_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -17,25 +23,17 @@ class IcesiBeatsApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: construirTema(),
 
-      // ══════════════════════════════════════════════════════════════
-      // PARTE 1 — Registra acá las rutas de la aplicación.
-      //
-      // Reemplaza `home:` por `initialRoute:` y `routes:`. Recuerda que
-      // cuando usas `routes`, NO se declara `home`, y la ruta '/' es la
-      // pantalla inicial.
-      //
-      //   '/'        → LoginScreen()
-      //   '/paso1'   → Paso1Screen()
-      //   '/paso2'   → Paso2Screen()
-      //   '/paso3'   → Paso3Screen()
-      //   '/resumen' → ResumenScreen()
-      //   '/home'    → HomeScreen()
-      //   '/editar'  → EditarPerfilScreen()
-      //
-      // Mientras no hagas esto, el botón "Entrar" del login va a fallar:
-      // está intentando navegar a una ruta que todavía no existe.
-      // ══════════════════════════════════════════════════════════════
-      home: const LoginScreen(),
+      // Con `routes` NO se declara `home`. La ruta '/' es la pantalla inicial.
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const LoginScreen(),
+        '/paso1': (context) => const Paso1Screen(),
+        '/paso2': (context) => const Paso2Screen(),
+        '/paso3': (context) => const Paso3Screen(),
+        '/resumen': (context) => const ResumenScreen(),
+        '/home': (context) => const HomeScreen(),
+        '/editar': (context) => const EditarPerfilScreen(),
+      },
     );
   }
 }

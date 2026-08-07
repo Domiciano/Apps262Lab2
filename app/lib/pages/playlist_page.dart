@@ -1,23 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../models/perfil_musical.dart';
+import '../theme/app_theme.dart';
+import '../widgets/fila_dato.dart';
+import '../widgets/portada_playlist.dart';
 
-/// PARTE 6 — Te toca a ti. Guíate por `inicio_page.dart`.
-///
-/// Mockup: `mockups/07-home-playlist.png`
-///
-/// Recuerda que esto es una PAGE, no una Screen:
-/// NADA de [Scaffold], ni AppBar, ni BottomNavigationBar.
-/// Su raíz es un [SingleChildScrollView].
-///
-/// Qué tiene que mostrar:
-///
-/// 1. Título "Tu playlist" en blanco, 28, bold.
-/// 2. Una [PortadaPlaylist] de tamaño 220, centrada, con `perfil.portadaUrl`.
-/// 3. `perfil.nombrePlaylist` centrado en blanco 24 bold, y debajo
-///    "Playlist · ${perfil.mood}" en gris.
-/// 4. Dos [FilaDato]: "Creada por" → "@${perfil.username}" e
-///    "Inspirada en" → `perfil.artistaFavorito`.
+/// Page del tab "Playlist". Sin [Scaffold]: la hostea [HomeScreen].
 class PlaylistPage extends StatelessWidget {
   const PlaylistPage({super.key, required this.perfil});
 
@@ -25,6 +13,48 @@ class PlaylistPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('TODO Parte 6 — Playlist'));
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Tu playlist',
+            style: TextStyle(
+              color: AppColors.textoPrincipal,
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.5,
+            ),
+          ),
+          const SizedBox(height: 32),
+          Center(
+            child: PortadaPlaylist(url: perfil.portadaUrl, tamano: 220),
+          ),
+          const SizedBox(height: 24),
+          Text(
+            perfil.nombrePlaylist,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.textoPrincipal,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Playlist · ${perfil.mood}',
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.textoSecundario,
+              fontSize: 15,
+            ),
+          ),
+          const SizedBox(height: 32),
+          FilaDato(etiqueta: 'Creada por', valor: '@${perfil.username}'),
+          FilaDato(etiqueta: 'Inspirada en', valor: perfil.artistaFavorito),
+        ],
+      ),
+    );
   }
 }

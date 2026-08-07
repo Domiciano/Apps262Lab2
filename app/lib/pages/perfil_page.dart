@@ -1,24 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../models/perfil_musical.dart';
+import '../widgets/boton_secundario.dart';
+import '../widgets/cabecera_perfil.dart';
+import '../widgets/fila_dato.dart';
 
-/// PARTE 6 — Te toca a ti. Guíate por `inicio_page.dart`.
+/// Page del tab "Perfil". Sin [Scaffold]: la hostea [HomeScreen].
 ///
-/// Mockup: `mockups/08-home-perfil.png`
-///
-/// Recuerda que esto es una PAGE: NADA de [Scaffold].
-/// Su raíz es un [SingleChildScrollView].
-///
-/// Qué tiene que mostrar:
-///
-/// 1. Una [CabeceraPerfil] con `perfil.nombre` y `perfil.username`.
-/// 2. Cuatro [FilaDato]: "Correo", "Artista favorito", "Mood" y "Playlist".
-/// 3. Un [BotonSecundario] "Editar perfil" con `anchoCompleto: true`, cuyo
-///    `onPressed` sea [onEditar].
-///
-/// Fíjate que esta Page NO navega por su cuenta: recibe [onEditar] y lo llama.
-/// Quien navega y guarda el resultado es [HomeScreen], porque es la que tiene
-/// el `setState` que necesita el cambio (Parte 7).
+/// Esta Page NO navega por su cuenta: recibe [onEditar] y lo llama. Quien
+/// navega y guarda el resultado es [HomeScreen], porque es la que tiene el
+/// `setState` que necesita el cambio.
 class PerfilPage extends StatelessWidget {
   const PerfilPage({super.key, required this.perfil, required this.onEditar});
 
@@ -29,6 +20,29 @@ class PerfilPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('TODO Parte 6 — Perfil'));
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 32),
+          CabeceraPerfil(nombre: perfil.nombre, username: perfil.username),
+          const SizedBox(height: 32),
+          FilaDato(etiqueta: 'Correo', valor: perfil.correo),
+          FilaDato(
+            etiqueta: 'Artista favorito',
+            valor: perfil.artistaFavorito,
+          ),
+          FilaDato(etiqueta: 'Mood', valor: perfil.mood),
+          FilaDato(etiqueta: 'Playlist', valor: perfil.nombrePlaylist),
+          const SizedBox(height: 32),
+          BotonSecundario(
+            texto: 'Editar perfil',
+            onPressed: onEditar,
+            anchoCompleto: true,
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -1,25 +1,16 @@
 import 'package:flutter/material.dart';
 
-/// PARTE 3 — Te toca a ti.
+import '../models/perfil_musical.dart';
+import '../widgets/boton_primario.dart';
+import '../widgets/boton_secundario.dart';
+import '../widgets/campo_texto.dart';
+import '../widgets/encabezado_paso.dart';
+import '../widgets/portada_playlist.dart';
+
+/// Paso 3 del onboarding: nombre y portada de la primera playlist.
 ///
-/// Mockup: `mockups/04-paso3.png`
-///
-/// Qué tiene que hacer:
-///
-/// 1. Recibir el [PerfilMusical] que manda el Paso 2.
-/// 2. [EncabezadoPaso] con paso 3, título "Tu primera playlist" y subtítulo
-///    "Dale un nombre y una portada".
-/// 3. Un [CampoTexto] "Nombre de la playlist" (pista "Chill Vibes Songs").
-/// 4. Un [CampoTexto] "URL de la portada"
-///    (pista "https://picsum.photos/300", icono `Icons.link`).
-/// 5. Un [BotonSecundario] "Previsualizar" que muestre esa imagen en una
-///    [PortadaPlaylist] de tamaño 180, centrada. Para que la portada cambie
-///    necesitas guardar la URL en una variable del State y llamar `setState`.
-/// 6. Un [BotonPrimario] "Continuar" que agregue con `copyWith` el nombre y la
-///    portada al perfil, y lo empuje a '/resumen'.
-///
-/// Si la URL no carga, [PortadaPlaylist] ya muestra un icono de nota musical
-/// en vez de reventar: no tienes que manejar el error.
+/// Es [StatefulWidget] por el botón "Previsualizar": para que la portada
+/// cambie hay que guardar la URL en el State y llamar `setState`.
 class Paso3Screen extends StatefulWidget {
   const Paso3Screen({super.key});
 
@@ -28,10 +19,79 @@ class Paso3Screen extends StatefulWidget {
 }
 
 class _Paso3ScreenState extends State<Paso3Screen> {
+  String _nombre = '';
+  String _url = '';
+
+  /// La URL que se está mostrando en la vista previa. Es distinta de [_url]:
+  /// solo se actualiza cuando el usuario presiona "Previsualizar".
+  String _urlPrevisualizada = '';
+
+  void _previsualizar() {
+    setState(() => _urlPrevisualizada = _url);
+  }
+
+  void _continuar(PerfilMusical perfil) {
+    if (_nombre.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Ponle un nombre a tu playlist')),
+      );
+      return;
+    }
+
+    final actualizado = perfil.copyWith(
+      nombrePlaylist: _nombre,
+      portadaUrl: _url,
+    );
+
+    Navigator.pushNamed(context, '/resumen', arguments: actualizado);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(child: Text('TODO Parte 3 — Paso 3')),
+    final perfil = ModalRoute.of(context)!.settings.arguments as PerfilMusical;
+
+    return Scaffold(
+      appBar: AppBar(),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const EncabezadoPaso(
+                paso: 3,
+                titulo: 'Tu primera playlist',
+                subtitulo: 'Dale un nombre y una portada',
+              ),
+              const SizedBox(height: 32),
+              CampoTexto(
+                etiqueta: 'Nombre de la playlist',
+                pista: 'Chill Vibes Songs',
+                onChanged: (valor) => _nombre = valor,
+              ),
+              CampoTexto(
+                etiqueta: 'URL de la portada',
+                pista: 'https://picsum.photos/300',
+                icono: Icons.link,
+                onChanged: (valor) => _url = valor,
+              ),
+              BotonSecundario(
+                texto: 'Previsualizar',
+                onPressed: _previsualizar,
+              ),
+              const SizedBox(height: 24),
+              Center(
+                child: PortadaPlaylist(url: _urlPrevisualizada, tamano: 180),
+              ),
+              const SizedBox(height: 32),
+              BotonPrimario(
+                texto: 'Continuar',
+                onPressed: () => _continuar(perfil),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
