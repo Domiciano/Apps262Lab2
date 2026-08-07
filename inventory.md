@@ -18,14 +18,20 @@ Widgets usados en el proyecto (rama `solution`).
 ## Screens (`lib/screens/`)
 
 - `LoginScreen`
-- `Step1Screen`
-- `Step2Screen`
-- `Step3Screen`
-- `SummaryScreen`
+- `OnboardingScreen`
 - `MainScreen`
 - `EditProfileScreen`
 
 ## Pages (`lib/pages/`)
+
+Hosteadas por `OnboardingScreen`:
+
+- `Step1Page`
+- `Step2Page`
+- `Step3Page`
+- `SummaryPage`
+
+Hosteadas por `MainScreen`:
 
 - `HomePage`
 - `PlaylistPage`
@@ -69,3 +75,4 @@ Widgets usados en el proyecto (rama `solution`).
 - `ElevatedButton`
 - `OutlinedButton`
 - `TextButton`
+- `IconButton`

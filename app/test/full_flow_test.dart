@@ -106,4 +106,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Hola, Alejandra'), findsOneWidget);
   });
+
+  testWidgets('the onboarding arrow moves between pages, not screens', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const IcesiBeatsApp());
+
+    await typeIn(tester, 0, 'mzamudio@icesi.edu.co');
+    await typeIn(tester, 1, 'loquesea');
+    await tapOn(tester, find.text('Entrar'));
+
+    await typeIn(tester, 0, 'María Alejandra Zamudio');
+    await typeIn(tester, 1, 'alejandra.zamudio');
+    await tapOn(tester, find.text('Continuar'));
+    expect(find.text('¿Qué te mueve?'), findsOneWidget);
+
+    // Going back from step 2 lands on step 1 WITHOUT leaving OnboardingScreen.
+    await tapOn(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('¿Cómo te llamas?'), findsOneWidget);
+
+    // The login is still underneath, so the screen itself can still be popped.
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
+    expect(navigator.canPop(), isTrue);
+
+    // Going back again does leave the Screen and returns to the login.
+    await tapOn(tester, find.byIcon(Icons.arrow_back));
+    expect(find.text('Icesi Beats'), findsOneWidget);
+    expect(navigator.canPop(), isFalse);
+  });
 }

@@ -25,12 +25,13 @@ class IcesiBeatsApp extends StatelessWidget {
       // is the initial screen.
       //
       //   '/'             -> LoginScreen()
-      //   '/step1'        -> Step1Screen()
-      //   '/step2'        -> Step2Screen()
-      //   '/step3'        -> Step3Screen()
-      //   '/summary'      -> SummaryScreen()
+      //   '/onboarding'   -> OnboardingScreen()
       //   '/main'         -> MainScreen()
       //   '/edit-profile' -> EditProfileScreen()
+      //
+      // There are only four routes because the three onboarding steps and
+      // the summary are Pages, not Screens: OnboardingScreen hosts them and
+      // you move between them by changing an index, not with the Navigator.
       //
       // Until you do this, the login "Entrar" button will fail: it is
       // trying to navigate to a route that does not exist yet.

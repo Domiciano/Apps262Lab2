@@ -12,8 +12,8 @@ import '../widgets/primary_button.dart';
 /// 2. It keeps what the user types in plain fields (`_email`, `_password`).
 ///    There is no `TextEditingController` anywhere: the [LabeledTextField]
 ///    component takes care of that.
-/// 3. On sign in, it sends the email to the next screen through `arguments`.
-///    That String is the first piece of data of the onboarding.
+/// 3. On sign in, it sends the email to [OnboardingScreen] through
+///    `arguments`. That String is the first piece of data of the onboarding.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -34,8 +34,8 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // The email travels to step 1 as an argument.
-    Navigator.pushNamed(context, '/step1', arguments: _email);
+    // The email travels to the onboarding as an argument.
+    Navigator.pushNamed(context, '/onboarding', arguments: _email);
   }
 
   @override
