@@ -57,6 +57,17 @@ import 'package:flutter/material.dart';
 ///   That is why you check before touching the state.
 ///
 /// You pass that method to [ProfilePage] through its `onEdit` parameter.
+///
+/// [ProfilePage] also needs an `onSignOut`. That one goes back to the login
+/// wiping the whole history, so the user cannot come back into the app with
+/// the back arrow. It is the same `pushNamedAndRemoveUntil` the summary used
+/// to get in, only in the opposite direction:
+///
+///     void _signOut() {
+///       Navigator.pushNamedAndRemoveUntil(
+///         context, '/', (Route<dynamic> route) => false,
+///       );
+///     }
 /// ─────────────────────────────────────────────────────────────────────
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
