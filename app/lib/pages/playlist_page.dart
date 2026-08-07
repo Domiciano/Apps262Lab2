@@ -18,16 +18,8 @@ class PlaylistPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Tu playlist',
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 28,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
-            ),
-          ),
-          const SizedBox(height: 32),
+          // No title here: the top bar of MainScreen already shows it.
+          const SizedBox(height: 16),
           Center(child: PlaylistCover(url: profile.coverUrl, size: 220)),
           const SizedBox(height: 24),
           Text(

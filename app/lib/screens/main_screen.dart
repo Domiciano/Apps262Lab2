@@ -5,6 +5,7 @@ import '../pages/home_page.dart';
 import '../pages/playlist_page.dart';
 import '../pages/profile_page.dart';
 import '../theme/app_theme.dart';
+import '../widgets/app_top_bar.dart';
 
 /// The main Screen. It is the only one with a [BottomNavigationBar], and it
 /// hosts the three Pages in its `body`.
@@ -73,7 +74,12 @@ class _MainScreenState extends State<MainScreen> {
       ),
     ];
 
+    // The title belongs to the Screen, not to the Pages: the top bar is part
+    // of the Scaffold and stays put while the body changes.
+    const titles = ['Inicio', 'Tu playlist', 'Perfil'];
+
     return Scaffold(
+      appBar: AppTopBar(title: titles[_currentIndex]),
       body: SafeArea(child: pages[_currentIndex]),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:icesi_beats/main.dart';
+import 'package:icesi_beats/widgets/app_top_bar.dart';
 
 /// Walks the whole lab flow end to end.
 ///
@@ -77,6 +78,13 @@ void main() {
     // ── Main screen ──────────────────────────────────────────────────────
     expect(find.text('Hola, María'), findsOneWidget);
 
+    // The top bar belongs to the Screen and shows the active tab's title.
+    Finder topBarTitle(String text) => find.descendant(
+          of: find.byType(AppTopBar),
+          matching: find.text(text),
+        );
+    expect(topBarTitle('Inicio'), findsOneWidget);
+
     // pushNamedAndRemoveUntil wiped the onboarding: nowhere to go back to.
     final navigator = tester.state<NavigatorState>(find.byType(Navigator).first);
     expect(navigator.canPop(), isFalse);
@@ -84,11 +92,12 @@ void main() {
     // ── Tabs ─────────────────────────────────────────────────────────────
     await tester.tap(find.text('Playlist').last);
     await tester.pumpAndSettle();
-    expect(find.text('Tu playlist'), findsOneWidget);
+    expect(topBarTitle('Tu playlist'), findsOneWidget);
     expect(find.text('Inspirada en'), findsOneWidget);
 
     await tester.tap(find.text('Perfil').last);
     await tester.pumpAndSettle();
+    expect(topBarTitle('Perfil'), findsOneWidget);
     expect(find.text('María Alejandra Zamudio'), findsOneWidget);
 
     // ── Edit profile: pop returning a value ──────────────────────────────

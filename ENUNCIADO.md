@@ -46,6 +46,7 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 
 | Componente | Para qué sirve |
 |---|---|
+| `AppTopBar` | Barra superior de `MainScreen` (marca + título del tab) |
 | `LabeledTextField` | Campo de texto con su etiqueta encima |
 | `PrimaryButton` | Botón verde de ancho completo |
 | `SecondaryButton` | Botón con borde, fondo transparente |
@@ -109,7 +110,7 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 | 2 | 0:15–0:35 | `pages/step2_page.dart` | Artista favorito + los 3 botones de mood |
 | 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
 | 4 | 0:50–1:00 | `pages/summary_page.dart` | Las 6 filas + el botón final |
-| 5 | 1:00–1:20 | `screens/main_screen.dart` | El `BottomNavigationBar` de 3 tabs |
+| 5 | 1:00–1:20 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
 | 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
 | 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
 | 8 | 1:50–2:00 | `widgets/labeled_text_field.dart` | **El arreglo** + la reflexión |
@@ -172,7 +173,7 @@ Responde en máximo 10 líneas:
 | Los pasos 2 y 3 reciben el perfil, lo completan con `copyWith` y lo reportan con `onContinue` | 20 |
 | "Previsualizar" funcionando con `setState` + `PlaylistCover` | 10 |
 | `SummaryPage` sin `Scaffold`, y `pushNamedAndRemoveUntil` dejando `MainScreen` sin flecha de retroceso | 10 |
-| `MainScreen` con `BottomNavigationBar` de 3 items funcional | 15 |
+| `MainScreen` con `AppTopBar` y `BottomNavigationBar` de 3 items funcional | 15 |
 | `PlaylistPage` y `ProfilePage` sin `Scaffold`, ensamblando los componentes dados | 10 |
 | "Cerrar sesión" volviendo al login con `pushNamedAndRemoveUntil` | 5 |
 | `EditProfileScreen` devolviendo el perfil con `pop`, y `MainScreen` reflejando el cambio | 10 |
