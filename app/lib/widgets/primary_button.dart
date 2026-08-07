@@ -12,7 +12,7 @@ class PrimaryButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final Function() onPressed;
   final IconData? icon;
 
   @override
@@ -21,7 +21,7 @@ class PrimaryButton extends StatelessWidget {
       width: double.infinity,
       height: 56,
       child: ElevatedButton(
-        onPressed: onPressed,
+        onPressed: () => onPressed(),
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.green,
           foregroundColor: Colors.black,
