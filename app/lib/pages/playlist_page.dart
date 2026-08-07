@@ -12,12 +12,13 @@ import '../models/music_profile.dart';
 ///
 /// What it has to show:
 ///
-/// 1. Title "Tu playlist" in white, 28, bold.
-/// 2. A [PlaylistCover] of size 220, centered, with `profile.coverUrl`.
-/// 3. `profile.playlistName` centered in white 24 bold, and below it
+/// 1. A [PlaylistCover] of size 220, centered, with `profile.coverUrl`.
+/// 2. `profile.playlistName` centered in white 24 bold, and below it
 ///    "Playlist · ${profile.mood}" in grey.
-/// 4. Two [InfoRow]: "Creada por" → "@${profile.username}" and
+/// 3. Two [InfoRow]: "Creada por" → "@${profile.username}" and
 ///    "Inspirada en" → `profile.favoriteArtist`.
+///
+/// No title here: the [AppTopBar] of [MainScreen] already shows "Tu playlist".
 class PlaylistPage extends StatelessWidget {
   const PlaylistPage({super.key, required this.profile});
 

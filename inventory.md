@@ -4,6 +4,7 @@ Widgets usados en el proyecto (rama `solution`).
 
 ## Componentes propios (`lib/widgets/`)
 
+- `AppTopBar`
 - `InfoRow`
 - `LabeledTextField`
 - `MoodButton`

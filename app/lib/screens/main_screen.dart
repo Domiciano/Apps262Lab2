@@ -13,7 +13,11 @@ import 'package:flutter/material.dart';
 /// 3. In the `body`, show the Page matching the index:
 ///    0 → [HomePage], 1 → [PlaylistPage], 2 → [ProfilePage].
 ///    You pass the profile to all three through their constructor.
-/// 4. A [BottomNavigationBar] with EXACTLY 3 items:
+/// 4. An [AppTopBar] in the `appBar` of the Scaffold, with the title of the
+///    active tab: 'Inicio', 'Tu playlist' or 'Perfil'. The title belongs to
+///    the Screen, not to the Pages — that is why the bar stays put while the
+///    body changes.
+/// 5. A [BottomNavigationBar] with EXACTLY 3 items:
 ///    "Inicio" (`Icons.home`), "Playlist" (`Icons.music_note`) and
 ///    "Perfil" (`Icons.person`), with `currentIndex: _currentIndex` and an
 ///    `onTap` that calls `setState`.
