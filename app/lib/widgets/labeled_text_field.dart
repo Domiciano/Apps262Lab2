@@ -35,7 +35,7 @@ class LabeledTextField extends StatefulWidget {
   final String hint;
 
   /// Called with the full value every time the user types.
-  final ValueChanged<String> onChanged;
+  final Function(String) onChanged;
 
   /// When true the text is masked with dots (for passwords).
   final bool isPassword;
@@ -74,7 +74,7 @@ class _LabeledTextFieldState extends State<LabeledTextField> {
           const SizedBox(height: 8),
           TextField(
             controller: _controller,
-            onChanged: widget.onChanged,
+            onChanged: (value) => widget.onChanged(value),
             obscureText: widget.isPassword,
             style: const TextStyle(
               color: AppColors.textPrimary,

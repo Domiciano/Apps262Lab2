@@ -20,10 +20,10 @@ class ProfilePage extends StatelessWidget {
   final MusicProfile profile;
 
   /// Called by the "Editar perfil" button. Implemented by [MainScreen].
-  final VoidCallback onEdit;
+  final Function() onEdit;
 
   /// Called by the "Cerrar sesión" button. Implemented by [MainScreen].
-  final VoidCallback onSignOut;
+  final Function() onSignOut;
 
   @override
   Widget build(BuildContext context) {

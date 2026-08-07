@@ -12,7 +12,7 @@ class SecondaryButton extends StatelessWidget {
   });
 
   final String text;
-  final VoidCallback onPressed;
+  final Function() onPressed;
 
   /// When false the button only takes the width its text needs.
   final bool fullWidth;
@@ -22,7 +22,7 @@ class SecondaryButton extends StatelessWidget {
     final button = SizedBox(
       height: 44,
       child: OutlinedButton(
-        onPressed: onPressed,
+        onPressed: () => onPressed(),
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.textPrimary,
           side: const BorderSide(color: AppColors.border),

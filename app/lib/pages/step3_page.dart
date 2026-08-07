@@ -19,7 +19,7 @@ class Step3Page extends StatefulWidget {
   });
 
   final MusicProfile profile;
-  final ValueChanged<MusicProfile> onContinue;
+  final Function(MusicProfile) onContinue;
 
   @override
   State<Step3Page> createState() => _Step3PageState();

@@ -20,7 +20,7 @@ class SummaryPage extends StatelessWidget {
   final MusicProfile profile;
 
   /// Called when the user presses "Empezar a escuchar".
-  final VoidCallback onStart;
+  final Function() onStart;
 
   @override
   Widget build(BuildContext context) {

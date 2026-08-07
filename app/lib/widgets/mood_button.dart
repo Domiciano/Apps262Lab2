@@ -16,14 +16,14 @@ class MoodButton extends StatelessWidget {
 
   final String text;
   final bool isSelected;
-  final VoidCallback onPressed;
+  final Function() onPressed;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 44,
       child: TextButton(
-        onPressed: onPressed,
+        onPressed: () => onPressed(),
         style: TextButton.styleFrom(
           backgroundColor: isSelected ? AppColors.green : AppColors.field,
           foregroundColor: isSelected ? Colors.black : AppColors.textPrimary,
