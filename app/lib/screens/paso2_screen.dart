@@ -12,7 +12,9 @@ import 'package:flutter/material.dart';
 /// 2. Mostrar un [EncabezadoPaso] con paso 2, título "¿Qué te mueve?" y
 ///    subtítulo "Con esto armamos tus recomendaciones".
 /// 3. Un [CampoTexto] con etiqueta "Artista favorito" y pista "Bad Bunny".
-/// 4. Debajo, una [Row] con tres [BotonMood]: "Chill", "Fiesta" y "Enfoque".
+/// 4. Debajo, un [Wrap] con `spacing: 12` y tres [BotonMood]: "Chill",
+///    "Fiesta" y "Enfoque". (Un [Row] también sirve, pero en pantallas
+///    angostas los tres botones no caben en una línea y se desborda.)
 ///    Solo uno puede estar seleccionado a la vez. Guarda cuál está elegido en
 ///    una variable del State y actualízala con `setState`.
 /// 5. Un [BotonPrimario] "Continuar" que use `copyWith` para agregarle al

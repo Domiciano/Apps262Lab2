@@ -38,13 +38,23 @@ import 'package:flutter/material.dart';
 /// Y el método que abre el editor y espera la respuesta:
 ///
 ///     Future<void> _editarPerfil(PerfilMusical perfil) async {
-///       final actualizado = await Navigator.pushNamed<PerfilMusical>(
+///       final resultado = await Navigator.pushNamed(
 ///         context, '/editar', arguments: perfil,
 ///       );
-///       if (actualizado != null) {
-///         setState(() => _perfilEditado = actualizado);
+///       if (!mounted) return;
+///       if (resultado != null) {
+///         setState(() => _perfilEditado = resultado as PerfilMusical);
 ///       }
 ///     }
+///
+/// Ojo con dos cosas de ese método:
+///
+/// - NO se puede escribir `pushNamed<PerfilMusical>(...)`. Las rutas de la
+///   tabla `routes` de MaterialApp producen un `MaterialPageRoute<dynamic>`,
+///   y ese tipo no se deja convertir. Se pide sin tipo y se le hace cast al
+///   resultado, igual que con `arguments`.
+/// - Si el usuario se devuelve con la flecha en vez de guardar, llega `null`.
+///   Por eso se pregunta antes de tocar el estado.
 ///
 /// Ese método se lo pasas a [PerfilPage] en su parámetro `onEditar`.
 /// ─────────────────────────────────────────────────────────────────────

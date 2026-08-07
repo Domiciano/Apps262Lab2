@@ -172,6 +172,28 @@ flutter pub get
 flutter run
 ```
 
+### Autoevaluación
+
+El proyecto trae un test que recorre el flujo completo:
+
+```bash
+flutter test
+```
+
+Al empezar **falla**, y eso está bien: va fallando cada vez más adelante a medida que
+avanzas. Úsalo como semáforo. Cuando pase, terminaste la práctica.
+
+Fíjate en particular en esta línea del test:
+
+```dart
+await tester.tap(find.text('Chill'));
+expect(find.text('Karol G'), findsOneWidget,
+    reason: 'el mood no debe borrar lo que se escribió en el campo');
+```
+
+Ese `expect` es exactamente el bug de la Parte 8. No va a pasar hasta que arregles
+`CampoTexto`.
+
 Para probar la portada del Paso 3, cualquiera de estas URLs sirve:
 
 ```
