@@ -12,20 +12,30 @@ Una app de música estilo Spotify. El usuario entra, la app le hace tres pregunt
 para conocerlo, le muestra un resumen y lo deja en la pantalla principal.
 
 ```
-Login  ──pushNamed('/step1', arguments: correo)─────────►  un String simple
-Paso 1 ──pushNamed('/step2', arguments: profile)─────────►  un objeto MusicProfile
-Paso 2 ──pushNamed('/step3', arguments: profile)─────────►  profile.copyWith(...)
-Paso 3 ──pushNamed('/summary', arguments: profile)───────►  profile.copyWith(...)
-Resumen ─pushNamedAndRemoveUntil('/main', (r) => false)─►  se borra el onboarding
-Home    ─ BottomNavigationBar: Inicio · Playlist · Perfil
-              └── Perfil ──await pushNamed('/edit-profile')──►  pop(context, perfilNuevo)
+Login ──pushNamed('/onboarding', arguments: correo)──►  un String simple
+  │
+  ├─ OnboardingScreen   (una sola Screen, cuatro Pages)
+  │     Step1Page ──onContinue(profile.copyWith(...))──► Step2Page
+  │     Step2Page ──onContinue(profile.copyWith(...))──► Step3Page
+  │     Step3Page ──onContinue(profile.copyWith(...))──► SummaryPage
+  │     SummaryPage ──pushNamedAndRemoveUntil('/main', (r) => false)──►
+  │
+  └─ MainScreen         (una sola Screen, tres Pages)
+        BottomNavigationBar: Inicio · Playlist · Perfil
+        ProfilePage ──await pushNamed('/edit-profile')──►  pop(context, perfilNuevo)
 ```
 
 Los diseños están en `mockups/`.
 
 **Lo importante:** el `MusicProfile` es un solo objeto que se va llenando. Cada paso
-lo recibe, le agrega lo suyo y se lo pasa al siguiente. Cuando llega a Home, ya trae
-todo lo que el usuario respondió.
+lo recibe, le agrega lo suyo con `copyWith` y lo reporta hacia arriba. Cuando llega a
+`MainScreen`, ya trae todo lo que el usuario respondió.
+
+Fíjate en que el proyecto usa la convención Screen/Page **dos veces**: la
+`OnboardingScreen` hostea los tres pasos y el resumen, y la `MainScreen` hostea los
+tres tabs. En los dos casos el estado vive en la Screen y las Pages solo reportan
+hacia arriba con un callback. Moverse entre pasos NO es navegar: no hay `Navigator`
+de por medio, solo un índice que cambia con `setState`.
 
 ## 2. Lo que ya te damos
 
@@ -51,9 +61,12 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 
 - **`lib/screens/login_screen.dart`** — cómo una Screen guarda lo que escribe el
   usuario y manda un dato a la siguiente pantalla.
-- **`lib/screens/step1_screen.dart`** — **el molde**. Es el patrón que vas a repetir
-  en los pasos 2 y 3: RECIBIR → COMPLETAR → EMPUJAR.
-- **`lib/pages/home_page.dart`** — el molde de las Pages.
+- **`lib/screens/onboarding_screen.dart`** — **el molde de Screen anfitriona**. Hostea
+  cuatro Pages, guarda el índice y el perfil, y las Pages le reportan con un callback.
+  Es exactamente lo que vas a replicar en `MainScreen`.
+- **`lib/pages/step1_page.dart`** — **el molde de paso**. El patrón que vas a repetir
+  en los pasos 2 y 3: RECIBIR → COMPLETAR → REPORTAR.
+- **`lib/pages/home_page.dart`** — el molde de una Page de contenido.
 
 ### Modelo
 
@@ -77,8 +90,9 @@ Esta distinción es obligatoria en la práctica.
 
 Analogía Android: **Screen ≈ Activity**, **Page ≈ Fragment**.
 
-Al terminar, el proyecto debe tener **exactamente 7 `Scaffold`**: Login, los 3 pasos,
-Resumen, MainScreen y EditProfile. **Ninguno** en `lib/pages/`.
+Al terminar, el proyecto debe tener **exactamente 4 `Scaffold`**: `LoginScreen`,
+`OnboardingScreen`, `MainScreen` y `EditProfileScreen`. **Ninguno** en `lib/pages/`,
+donde viven las 7 Pages.
 
 Si le pones `Scaffold` a una Page vas a terminar con dos `BottomNavigationBar`
 encimados, o con un fondo que tapa al de la Screen que la hostea.
@@ -90,15 +104,15 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
-| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/widgets/`. Lee `login_screen.dart` y `step1_screen.dart`. |
-| 1 | 0:10–0:15 | `main.dart` | Registra las 7 rutas |
-| 2 | 0:15–0:35 | `step2_screen.dart` | Artista favorito + los 3 botones de mood |
-| 3 | 0:35–0:50 | `step3_screen.dart` | Playlist + URL de portada + "Previsualizar" |
-| 4 | 0:50–1:00 | `summary_screen.dart` | Las 6 filas + `pushNamedAndRemoveUntil` |
-| 5 | 1:00–1:20 | `main_screen.dart` | El `BottomNavigationBar` de 3 tabs |
-| 6 | 1:20–1:35 | `playlist_page.dart`, `profile_page.dart` | Las otras dos Pages |
-| 7 | 1:35–1:50 | `edit_profile_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:50–2:00 | `labeled_text_field.dart` | **El arreglo** + la reflexión |
+| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/widgets/`. Lee `onboarding_screen.dart` y `step1_page.dart`. |
+| 1 | 0:10–0:15 | `main.dart` | Registra las 4 rutas |
+| 2 | 0:15–0:35 | `pages/step2_page.dart` | Artista favorito + los 3 botones de mood |
+| 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
+| 4 | 0:50–1:00 | `pages/summary_page.dart` | Las 6 filas + el botón final |
+| 5 | 1:00–1:20 | `screens/main_screen.dart` | El `BottomNavigationBar` de 3 tabs |
+| 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages |
+| 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
+| 8 | 1:50–2:00 | `widgets/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
@@ -117,8 +131,8 @@ campo de texto **después** de elegir el mood.
 
 En el Paso 3 el botón "Previsualizar" te va a mostrar el mismo problema.
 
-Tu tarea es arreglar `lib/widgets/labeled_text_field.dart` de una sola vez, para las cinco
-pantallas. Pista: mira dónde está creado el `TextEditingController` y qué tipo de
+Tu tarea es arreglar `lib/widgets/labeled_text_field.dart` de una sola vez, para todas las
+pantallas que piden datos. Pista: mira dónde está creado el `TextEditingController` y qué tipo de
 widget es `LabeledTextField` hoy.
 
 Cuando lo arregles, agrega también el `dispose()` que libera el controller.
@@ -154,13 +168,13 @@ Responde en máximo 10 líneas:
 
 | Criterio | Pts |
 |---|---|
-| Las 7 rutas registradas, `initialRoute` correcto, sin `home:` | 10 |
-| Los pasos 2 y 3 reciben el perfil, lo completan con `copyWith` y lo empujan | 20 |
+| Las 4 rutas registradas, `initialRoute` correcto, sin `home:` | 10 |
+| Los pasos 2 y 3 reciben el perfil, lo completan con `copyWith` y lo reportan con `onContinue` | 20 |
 | "Previsualizar" funcionando con `setState` + `PlaylistCover` | 10 |
-| `SummaryScreen` con `pushNamedAndRemoveUntil` (MainScreen queda sin flecha de retroceso) | 10 |
+| `SummaryPage` sin `Scaffold`, y `pushNamedAndRemoveUntil` dejando `MainScreen` sin flecha de retroceso | 10 |
 | `MainScreen` con `BottomNavigationBar` de 3 items funcional | 15 |
-| Las 3 Pages sin `Scaffold`, ensamblando los componentes dados | 10 |
-| `EditProfileScreen` devolviendo el perfil con `pop`, y MainScreen reflejando el cambio | 15 |
+| `PlaylistPage` y `ProfilePage` sin `Scaffold`, ensamblando los componentes dados | 10 |
+| `EditProfileScreen` devolviendo el perfil con `pop`, y `MainScreen` reflejando el cambio | 15 |
 | `LabeledTextField` convertido a `StatefulWidget` con `dispose()` | 5 |
 | Reflexión escrita | 5 |
 
