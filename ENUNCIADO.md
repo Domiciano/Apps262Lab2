@@ -12,18 +12,18 @@ Una app de música estilo Spotify. El usuario entra, la app le hace tres pregunt
 para conocerlo, le muestra un resumen y lo deja en la pantalla principal.
 
 ```
-Login  ──pushNamed('/paso1', arguments: correo)─────────►  un String simple
-Paso 1 ──pushNamed('/paso2', arguments: perfil)─────────►  un objeto PerfilMusical
-Paso 2 ──pushNamed('/paso3', arguments: perfil)─────────►  perfil.copyWith(...)
-Paso 3 ──pushNamed('/resumen', arguments: perfil)───────►  perfil.copyWith(...)
-Resumen ─pushNamedAndRemoveUntil('/home', (r) => false)─►  se borra el onboarding
+Login  ──pushNamed('/step1', arguments: correo)─────────►  un String simple
+Paso 1 ──pushNamed('/step2', arguments: profile)─────────►  un objeto MusicProfile
+Paso 2 ──pushNamed('/step3', arguments: profile)─────────►  profile.copyWith(...)
+Paso 3 ──pushNamed('/summary', arguments: profile)───────►  profile.copyWith(...)
+Resumen ─pushNamedAndRemoveUntil('/main', (r) => false)─►  se borra el onboarding
 Home    ─ BottomNavigationBar: Inicio · Playlist · Perfil
-              └── Perfil ──await pushNamed('/editar')──►  pop(context, perfilNuevo)
+              └── Perfil ──await pushNamed('/edit-profile')──►  pop(context, perfilNuevo)
 ```
 
 Los diseños están en `mockups/`.
 
-**Lo importante:** el `PerfilMusical` es un solo objeto que se va llenando. Cada paso
+**Lo importante:** el `MusicProfile` es un solo objeto que se va llenando. Cada paso
 lo recibe, le agrega lo suyo y se lo pasa al siguiente. Cuando llega a Home, ya trae
 todo lo que el usuario respondió.
 
@@ -36,32 +36,32 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 
 | Componente | Para qué sirve |
 |---|---|
-| `CampoTexto` | Campo de texto con su etiqueta encima |
-| `BotonPrimario` | Botón verde de ancho completo |
-| `BotonSecundario` | Botón con borde, fondo transparente |
-| `BotonMood` | Botón de mood, cambia de color según `seleccionado` |
-| `EncabezadoPaso` | El chip "PASO X DE 3" + título + subtítulo |
-| `FilaDato` | Una línea "etiqueta ─── valor" con separador |
-| `PortadaPlaylist` | Cuadrado con la portada (aguanta URLs inválidas) |
-| `TarjetaPlaylist` | Portada + nombre + mood en horizontal |
-| `CabeceraPerfil` | Avatar con la inicial + nombre + @username |
-| `TituloSeccion` | Título de sección |
+| `LabeledTextField` | Campo de texto con su etiqueta encima |
+| `PrimaryButton` | Botón verde de ancho completo |
+| `SecondaryButton` | Botón con borde, fondo transparente |
+| `MoodButton` | Botón de mood, cambia de color según `seleccionado` |
+| `StepHeader` | El chip "PASO X DE 3" + título + subtítulo |
+| `InfoRow` | Una línea "etiqueta ─── valor" con separador |
+| `PlaylistCover` | Cuadrado con la portada (aguanta URLs inválidas) |
+| `PlaylistCard` | Portada + nombre + mood en horizontal |
+| `ProfileHeader` | Avatar con la inicial + nombre + @username |
+| `SectionTitle` | Título de sección |
 
 ### Pantallas de ejemplo, ya resueltas
 
 - **`lib/screens/login_screen.dart`** — cómo una Screen guarda lo que escribe el
   usuario y manda un dato a la siguiente pantalla.
-- **`lib/screens/paso1_screen.dart`** — **el molde**. Es el patrón que vas a repetir
+- **`lib/screens/step1_screen.dart`** — **el molde**. Es el patrón que vas a repetir
   en los pasos 2 y 3: RECIBIR → COMPLETAR → EMPUJAR.
-- **`lib/pages/inicio_page.dart`** — el molde de las Pages.
+- **`lib/pages/home_page.dart`** — el molde de las Pages.
 
 ### Modelo
 
-`lib/models/perfil_musical.dart` ya trae el método `copyWith`, que es el que te
+`lib/models/music_profile.dart` ya trae el método `copyWith`, que es el que te
 permite agregarle datos al perfil sin volver a escribirlos todos:
 
 ```dart
-final actualizado = perfil.copyWith(artistaFavorito: 'Bad Bunny', mood: 'Chill');
+final updated = profile.copyWith(favoriteArtist: 'Bad Bunny', mood: 'Chill');
 ```
 
 ## 3. Screen vs Page
@@ -78,7 +78,7 @@ Esta distinción es obligatoria en la práctica.
 Analogía Android: **Screen ≈ Activity**, **Page ≈ Fragment**.
 
 Al terminar, el proyecto debe tener **exactamente 7 `Scaffold`**: Login, los 3 pasos,
-Resumen, Home y EditarPerfil. **Ninguno** en `lib/pages/`.
+Resumen, MainScreen y EditProfile. **Ninguno** en `lib/pages/`.
 
 Si le pones `Scaffold` a una Page vas a terminar con dos `BottomNavigationBar`
 encimados, o con un fondo que tapa al de la Screen que la hostea.
@@ -90,15 +90,15 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
-| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/widgets/`. Lee `login_screen.dart` y `paso1_screen.dart`. |
+| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/widgets/`. Lee `login_screen.dart` y `step1_screen.dart`. |
 | 1 | 0:10–0:15 | `main.dart` | Registra las 7 rutas |
-| 2 | 0:15–0:35 | `paso2_screen.dart` | Artista favorito + los 3 botones de mood |
-| 3 | 0:35–0:50 | `paso3_screen.dart` | Playlist + URL de portada + "Previsualizar" |
-| 4 | 0:50–1:00 | `resumen_screen.dart` | Las 6 filas + `pushNamedAndRemoveUntil` |
-| 5 | 1:00–1:20 | `home_screen.dart` | El `BottomNavigationBar` de 3 tabs |
-| 6 | 1:20–1:35 | `playlist_page.dart`, `perfil_page.dart` | Las otras dos Pages |
-| 7 | 1:35–1:50 | `editar_perfil_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:50–2:00 | `campo_texto.dart` | **El arreglo** + la reflexión |
+| 2 | 0:15–0:35 | `step2_screen.dart` | Artista favorito + los 3 botones de mood |
+| 3 | 0:35–0:50 | `step3_screen.dart` | Playlist + URL de portada + "Previsualizar" |
+| 4 | 0:50–1:00 | `summary_screen.dart` | Las 6 filas + `pushNamedAndRemoveUntil` |
+| 5 | 1:00–1:20 | `main_screen.dart` | El `BottomNavigationBar` de 3 tabs |
+| 6 | 1:20–1:35 | `playlist_page.dart`, `profile_page.dart` | Las otras dos Pages |
+| 7 | 1:35–1:50 | `edit_profile_screen.dart` | Devolver un dato con `pop` |
+| 8 | 1:50–2:00 | `labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
@@ -117,9 +117,9 @@ campo de texto **después** de elegir el mood.
 
 En el Paso 3 el botón "Previsualizar" te va a mostrar el mismo problema.
 
-Tu tarea es arreglar `lib/widgets/campo_texto.dart` de una sola vez, para las cinco
+Tu tarea es arreglar `lib/widgets/labeled_text_field.dart` de una sola vez, para las cinco
 pantallas. Pista: mira dónde está creado el `TextEditingController` y qué tipo de
-widget es `CampoTexto` hoy.
+widget es `LabeledTextField` hoy.
 
 Cuando lo arregles, agrega también el `dispose()` que libera el controller.
 
@@ -128,7 +128,7 @@ Cuando lo arregles, agrega también el `dispose()` que libera el controller.
 Responde en máximo 10 líneas:
 
 1. ¿Qué se ejecuta de nuevo cada vez que Flutter reconstruye un widget?
-   ¿Dónde estaba creado el `TextEditingController` de `CampoTexto`?
+   ¿Dónde estaba creado el `TextEditingController` de `LabeledTextField`?
 2. En el Login y en el Paso 1 el campo nunca se borraba. ¿Por qué sí se borraba
    en el Paso 2?
 3. ¿Por qué un componente que maneja input **tiene que ser** un `StatefulWidget`?
@@ -156,12 +156,12 @@ Responde en máximo 10 líneas:
 |---|---|
 | Las 7 rutas registradas, `initialRoute` correcto, sin `home:` | 10 |
 | Los pasos 2 y 3 reciben el perfil, lo completan con `copyWith` y lo empujan | 20 |
-| "Previsualizar" funcionando con `setState` + `PortadaPlaylist` | 10 |
-| `ResumenScreen` con `pushNamedAndRemoveUntil` (Home queda sin flecha de retroceso) | 10 |
-| `HomeScreen` con `BottomNavigationBar` de 3 items funcional | 15 |
+| "Previsualizar" funcionando con `setState` + `PlaylistCover` | 10 |
+| `SummaryScreen` con `pushNamedAndRemoveUntil` (MainScreen queda sin flecha de retroceso) | 10 |
+| `MainScreen` con `BottomNavigationBar` de 3 items funcional | 15 |
 | Las 3 Pages sin `Scaffold`, ensamblando los componentes dados | 10 |
-| `EditarPerfilScreen` devolviendo el perfil con `pop`, y Home reflejando el cambio | 15 |
-| `CampoTexto` convertido a `StatefulWidget` con `dispose()` | 5 |
+| `EditProfileScreen` devolviendo el perfil con `pop`, y MainScreen reflejando el cambio | 15 |
+| `LabeledTextField` convertido a `StatefulWidget` con `dispose()` | 5 |
 | Reflexión escrita | 5 |
 
 ## 9. Cómo correr el proyecto
@@ -194,11 +194,11 @@ Fíjate en particular en esta línea del test:
 ```dart
 await tester.tap(find.text('Chill'));
 expect(find.text('Karol G'), findsOneWidget,
-    reason: 'el mood no debe borrar lo que se escribió en el campo');
+    reason: 'picking a mood must not clear the text field');
 ```
 
 Ese `expect` es exactamente el bug de la Parte 8. No va a pasar hasta que arregles
-`CampoTexto`.
+`LabeledTextField`.
 
 Para probar la portada del Paso 3, cualquiera de estas URLs sirve:
 

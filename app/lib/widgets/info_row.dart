@@ -2,38 +2,38 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Una línea de "etiqueta a la izquierda, valor a la derecha".
-/// Se usa en el resumen del onboarding y en el perfil.
-class FilaDato extends StatelessWidget {
-  const FilaDato({super.key, required this.etiqueta, required this.valor});
+/// A single "label on the left, value on the right" line.
+/// Used in the onboarding summary and in the profile tab.
+class InfoRow extends StatelessWidget {
+  const InfoRow({super.key, required this.label, required this.value});
 
-  final String etiqueta;
-  final String valor;
+  final String label;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16),
       decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.campo)),
+        border: Border(bottom: BorderSide(color: AppColors.field)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            etiqueta,
+            label,
             style: const TextStyle(
-              color: AppColors.textoSecundario,
+              color: AppColors.textSecondary,
               fontSize: 14,
             ),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Text(
-              valor.isEmpty ? '—' : valor,
+              value.isEmpty ? '—' : value,
               textAlign: TextAlign.right,
               style: const TextStyle(
-                color: AppColors.textoPrincipal,
+                color: AppColors.textPrimary,
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               ),

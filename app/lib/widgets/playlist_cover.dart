@@ -2,29 +2,30 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Cuadrado con la portada de una playlist.
+/// Square showing a playlist cover.
 ///
-/// Si [url] está vacía o la imagen no carga, muestra un icono de nota musical
-/// en vez de reventar.
-class PortadaPlaylist extends StatelessWidget {
-  const PortadaPlaylist({super.key, this.url, this.tamano = 64});
+/// If [url] is empty or the image fails to load, it shows a music note icon
+/// instead of blowing up.
+class PlaylistCover extends StatelessWidget {
+  const PlaylistCover({super.key, this.url, this.size = 64});
 
   final String? url;
-  final double tamano;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
-    final direccion = url ?? '';
+    final source = url ?? '';
 
+    // Image.network has no borderRadius, so the rounding is done by clipping.
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: SizedBox(
-        width: tamano,
-        height: tamano,
-        child: direccion.isEmpty
+        width: size,
+        height: size,
+        child: source.isEmpty
             ? _placeholder()
             : Image.network(
-                direccion,
+                source,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => _placeholder(),
               ),
@@ -34,12 +35,12 @@ class PortadaPlaylist extends StatelessWidget {
 
   Widget _placeholder() {
     return Container(
-      color: AppColors.campo,
+      color: AppColors.field,
       alignment: Alignment.center,
       child: Icon(
         Icons.music_note,
-        color: AppColors.textoSecundario,
-        size: tamano * 0.4,
+        color: AppColors.textSecondary,
+        size: size * 0.4,
       ),
     );
   }

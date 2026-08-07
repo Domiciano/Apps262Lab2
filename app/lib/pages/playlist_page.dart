@@ -1,30 +1,30 @@
 import 'package:flutter/material.dart';
 
-import '../models/perfil_musical.dart';
+import '../models/music_profile.dart';
 
-/// PARTE 6 — Te toca a ti. Guíate por `inicio_page.dart`.
+/// PART 6 — Your turn. Use `home_page.dart` as a guide.
 ///
 /// Mockup: `mockups/07-home-playlist.png`
 ///
-/// Recuerda que esto es una PAGE, no una Screen:
-/// NADA de [Scaffold], ni AppBar, ni BottomNavigationBar.
-/// Su raíz es un [SingleChildScrollView].
+/// Remember this is a PAGE, not a Screen:
+/// NO [Scaffold], no AppBar, no BottomNavigationBar.
+/// Its root is a [SingleChildScrollView].
 ///
-/// Qué tiene que mostrar:
+/// What it has to show:
 ///
-/// 1. Título "Tu playlist" en blanco, 28, bold.
-/// 2. Una [PortadaPlaylist] de tamaño 220, centrada, con `perfil.portadaUrl`.
-/// 3. `perfil.nombrePlaylist` centrado en blanco 24 bold, y debajo
-///    "Playlist · ${perfil.mood}" en gris.
-/// 4. Dos [FilaDato]: "Creada por" → "@${perfil.username}" e
-///    "Inspirada en" → `perfil.artistaFavorito`.
+/// 1. Title "Tu playlist" in white, 28, bold.
+/// 2. A [PlaylistCover] of size 220, centered, with `profile.coverUrl`.
+/// 3. `profile.playlistName` centered in white 24 bold, and below it
+///    "Playlist · ${profile.mood}" in grey.
+/// 4. Two [InfoRow]: "Creada por" → "@${profile.username}" and
+///    "Inspirada en" → `profile.favoriteArtist`.
 class PlaylistPage extends StatelessWidget {
-  const PlaylistPage({super.key, required this.perfil});
+  const PlaylistPage({super.key, required this.profile});
 
-  final PerfilMusical perfil;
+  final MusicProfile profile;
 
   @override
   Widget build(BuildContext context) {
-    return const Center(child: Text('TODO Parte 6 — Playlist'));
+    return const Center(child: Text('TODO Part 6 — Playlist'));
   }
 }

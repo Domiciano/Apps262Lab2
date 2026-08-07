@@ -15,25 +15,25 @@ class IcesiBeatsApp extends StatelessWidget {
     return MaterialApp(
       title: 'Icesi Beats',
       debugShowCheckedModeBanner: false,
-      theme: construirTema(),
+      theme: buildTheme(),
 
       // ══════════════════════════════════════════════════════════════
-      // PARTE 1 — Registra acá las rutas de la aplicación.
+      // PART 1 — Register the application routes here.
       //
-      // Reemplaza `home:` por `initialRoute:` y `routes:`. Recuerda que
-      // cuando usas `routes`, NO se declara `home`, y la ruta '/' es la
-      // pantalla inicial.
+      // Replace `home:` with `initialRoute:` and `routes:`. Remember that
+      // when you use `routes` you do NOT declare `home`, and the '/' route
+      // is the initial screen.
       //
-      //   '/'        → LoginScreen()
-      //   '/paso1'   → Paso1Screen()
-      //   '/paso2'   → Paso2Screen()
-      //   '/paso3'   → Paso3Screen()
-      //   '/resumen' → ResumenScreen()
-      //   '/home'    → HomeScreen()
-      //   '/editar'  → EditarPerfilScreen()
+      //   '/'             -> LoginScreen()
+      //   '/step1'        -> Step1Screen()
+      //   '/step2'        -> Step2Screen()
+      //   '/step3'        -> Step3Screen()
+      //   '/summary'      -> SummaryScreen()
+      //   '/main'         -> MainScreen()
+      //   '/edit-profile' -> EditProfileScreen()
       //
-      // Mientras no hagas esto, el botón "Entrar" del login va a fallar:
-      // está intentando navegar a una ruta que todavía no existe.
+      // Until you do this, the login "Entrar" button will fail: it is
+      // trying to navigate to a route that does not exist yet.
       // ══════════════════════════════════════════════════════════════
       home: const LoginScreen(),
     );

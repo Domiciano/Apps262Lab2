@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Botón verde de ancho completo. Es la acción principal de cada pantalla.
-class BotonPrimario extends StatelessWidget {
-  const BotonPrimario({
+/// Full-width green button. The main action of each screen.
+class PrimaryButton extends StatelessWidget {
+  const PrimaryButton({
     super.key,
-    required this.texto,
+    required this.text,
     required this.onPressed,
-    this.icono,
+    this.icon,
   });
 
-  final String texto;
+  final String text;
   final VoidCallback onPressed;
-  final IconData? icono;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class BotonPrimario extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.verde,
+          backgroundColor: AppColors.green,
           foregroundColor: Colors.black,
           elevation: 0,
           shape: const StadiumBorder(),
@@ -31,12 +31,12 @@ class BotonPrimario extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icono != null) ...[
-              Icon(icono, size: 20),
+            if (icon != null) ...[
+              Icon(icon, size: 20),
               const SizedBox(width: 8),
             ],
             Text(
-              texto,
+              text,
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ],

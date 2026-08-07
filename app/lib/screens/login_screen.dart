@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/boton_primario.dart';
-import '../widgets/campo_texto.dart';
+import '../widgets/labeled_text_field.dart';
+import '../widgets/primary_button.dart';
 
-/// PANTALLA DE EJEMPLO — ya está resuelta. Léela con calma antes de empezar.
+/// EXAMPLE SCREEN — already solved. Read it carefully before you start.
 ///
-/// Fíjate en tres cosas:
+/// Notice three things:
 ///
-/// 1. Es una Screen: su widget raíz es un [Scaffold].
-/// 2. Guarda lo que escribe el usuario en campos simples (`_correo`, `_clave`).
-///    El `TextEditingController` no aparece por ningún lado: de eso se encarga
-///    el componente [CampoTexto].
-/// 3. Al entrar, manda el correo a la siguiente pantalla con `arguments`.
-///    Ese String es el primer dato del onboarding.
+/// 1. It is a Screen: its root widget is a [Scaffold].
+/// 2. It keeps what the user types in plain fields (`_email`, `_password`).
+///    There is no `TextEditingController` anywhere: the [LabeledTextField]
+///    component takes care of that.
+/// 3. On sign in, it sends the email to the next screen through `arguments`.
+///    That String is the first piece of data of the onboarding.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -22,20 +22,20 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  String _correo = '';
-  String _clave = '';
+  String _email = '';
+  String _password = '';
 
-  void _entrar() {
-    // Cualquier contraseña sirve: esto es una práctica, no hay backend.
-    if (_correo.isEmpty || _clave.isEmpty) {
+  void _signIn() {
+    // Any password works: this is a lab, there is no backend.
+    if (_email.isEmpty || _password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Escribe tu correo y tu contraseña')),
       );
       return;
     }
 
-    // Le pasamos el correo al Paso 1 como argumento.
-    Navigator.pushNamed(context, '/paso1', arguments: _correo);
+    // The email travels to step 1 as an argument.
+    Navigator.pushNamed(context, '/step1', arguments: _email);
   }
 
   @override
@@ -53,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   width: 72,
                   height: 72,
                   decoration: const BoxDecoration(
-                    color: AppColors.verde,
+                    color: AppColors.green,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
@@ -68,7 +68,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 'Icesi Beats',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.textoPrincipal,
+                  color: AppColors.textPrimary,
                   fontSize: 32,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
@@ -79,30 +79,30 @@ class _LoginScreenState extends State<LoginScreen> {
                 'Tu música, a tu manera',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.textoSecundario,
+                  color: AppColors.textSecondary,
                   fontSize: 15,
                 ),
               ),
               const SizedBox(height: 48),
-              CampoTexto(
-                etiqueta: 'Correo',
-                pista: 'tunombre@icesi.edu.co',
-                onChanged: (valor) => _correo = valor,
+              LabeledTextField(
+                label: 'Correo',
+                hint: 'tunombre@icesi.edu.co',
+                onChanged: (value) => _email = value,
               ),
-              CampoTexto(
-                etiqueta: 'Contraseña',
-                pista: '••••••••',
-                esClave: true,
-                onChanged: (valor) => _clave = valor,
+              LabeledTextField(
+                label: 'Contraseña',
+                hint: '••••••••',
+                isPassword: true,
+                onChanged: (value) => _password = value,
               ),
               const SizedBox(height: 12),
-              BotonPrimario(texto: 'Entrar', onPressed: _entrar),
+              PrimaryButton(text: 'Entrar', onPressed: _signIn),
               const SizedBox(height: 16),
               const Text(
                 '¿Olvidaste tu contraseña?',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: AppColors.textoSecundario,
+                  color: AppColors.textSecondary,
                   fontSize: 13,
                 ),
               ),
