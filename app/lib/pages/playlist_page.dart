@@ -12,10 +12,10 @@ import '../models/music_profile.dart';
 ///
 /// What it has to show:
 ///
-/// 1. A [PlaylistCover] of size 220, centered, with `profile.coverUrl`.
-/// 2. `profile.playlistName` centered in white 24 bold, and below it
-///    "Playlist · ${profile.mood}" in grey.
-/// 3. Two [InfoRow]: "Creada por" → "@${profile.username}" and
+/// 1. A [PlaylistHero] with `profile.playlistName`, `profile.mood` and
+///    `profile.coverUrl`. It already draws the big cover, the name and the
+///    "Playlist · mood" line, so you do not write any of that by hand.
+/// 2. Two [InfoRow]: "Creada por" → "@${profile.username}" and
 ///    "Inspirada en" → `profile.favoriteArtist`.
 ///
 /// No title here: the [AppTopBar] of [MainScreen] already shows "Tu playlist".

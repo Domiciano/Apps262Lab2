@@ -55,6 +55,7 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 | `HighlightCard` | Tarjeta de ancho completo con título y subtítulo |
 | `InfoRow` | Una línea "etiqueta ─── valor" con separador |
 | `PlaylistCover` | Cuadrado con la portada (aguanta URLs inválidas) |
+| `PlaylistHero` | Portada grande centrada + nombre + mood |
 | `PlaylistCard` | Portada + nombre + mood en horizontal |
 | `ProfileHeader` | Avatar con la inicial + nombre + @username |
 | `SectionTitle` | Título de sección |
