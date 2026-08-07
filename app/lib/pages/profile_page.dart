@@ -7,16 +7,23 @@ import '../widgets/secondary_button.dart';
 
 /// Page of the "Perfil" tab. No [Scaffold]: MainScreen hosts it.
 ///
-/// This Page does NOT navigate on its own: it receives [onEdit] and calls it.
-/// The one that navigates and stores the result is [MainScreen], because it is
-/// the one holding the `setState` the change needs.
+/// This Page does NOT navigate on its own: it receives [onEdit] and
+/// [onSignOut] and calls them. The one that navigates is [MainScreen].
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({super.key, required this.profile, required this.onEdit});
+  const ProfilePage({
+    super.key,
+    required this.profile,
+    required this.onEdit,
+    required this.onSignOut,
+  });
 
   final MusicProfile profile;
 
   /// Called by the "Editar perfil" button. Implemented by [MainScreen].
   final VoidCallback onEdit;
+
+  /// Called by the "Cerrar sesión" button. Implemented by [MainScreen].
+  final VoidCallback onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +43,12 @@ class ProfilePage extends StatelessWidget {
           SecondaryButton(
             text: 'Editar perfil',
             onPressed: onEdit,
+            fullWidth: true,
+          ),
+          const SizedBox(height: 12),
+          SecondaryButton(
+            text: 'Cerrar sesión',
+            onPressed: onSignOut,
             fullWidth: true,
           ),
         ],

@@ -110,7 +110,7 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 | 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
 | 4 | 0:50–1:00 | `pages/summary_page.dart` | Las 6 filas + el botón final |
 | 5 | 1:00–1:20 | `screens/main_screen.dart` | El `BottomNavigationBar` de 3 tabs |
-| 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages |
+| 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
 | 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
 | 8 | 1:50–2:00 | `widgets/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
@@ -174,7 +174,8 @@ Responde en máximo 10 líneas:
 | `SummaryPage` sin `Scaffold`, y `pushNamedAndRemoveUntil` dejando `MainScreen` sin flecha de retroceso | 10 |
 | `MainScreen` con `BottomNavigationBar` de 3 items funcional | 15 |
 | `PlaylistPage` y `ProfilePage` sin `Scaffold`, ensamblando los componentes dados | 10 |
-| `EditProfileScreen` devolviendo el perfil con `pop`, y `MainScreen` reflejando el cambio | 15 |
+| "Cerrar sesión" volviendo al login con `pushNamedAndRemoveUntil` | 5 |
+| `EditProfileScreen` devolviendo el perfil con `pop`, y `MainScreen` reflejando el cambio | 10 |
 | `LabeledTextField` convertido a `StatefulWidget` con `dispose()` | 5 |
 | Reflexión escrita | 5 |
 

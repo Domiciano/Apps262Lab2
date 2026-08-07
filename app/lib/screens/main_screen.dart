@@ -47,6 +47,17 @@ class _MainScreenState extends State<MainScreen> {
     }
   }
 
+  /// Signs out: back to the login wiping the whole history, so the user
+  /// cannot come back into the app with the back arrow. Same idea the
+  /// onboarding used when it entered.
+  void _signOut() {
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      '/',
+      (Route<dynamic> route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final original = ModalRoute.of(context)!.settings.arguments as MusicProfile;
@@ -55,7 +66,11 @@ class _MainScreenState extends State<MainScreen> {
     final pages = [
       HomePage(profile: profile),
       PlaylistPage(profile: profile),
-      ProfilePage(profile: profile, onEdit: () => _editProfile(profile)),
+      ProfilePage(
+        profile: profile,
+        onEdit: () => _editProfile(profile),
+        onSignOut: _signOut,
+      ),
     ];
 
     return Scaffold(

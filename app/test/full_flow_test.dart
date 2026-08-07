@@ -105,6 +105,15 @@ void main() {
     await tester.tap(find.text('Inicio').last);
     await tester.pumpAndSettle();
     expect(find.text('Hola, Alejandra'), findsOneWidget);
+
+    // ── Sign out ─────────────────────────────────────────────────────────
+    await tester.tap(find.text('Perfil').last);
+    await tester.pumpAndSettle();
+    await tapOn(tester, find.text('Cerrar sesión'));
+
+    // Back on the login, and the app is gone from the stack: no way back in.
+    expect(find.text('Tu música, a tu manera'), findsOneWidget);
+    expect(navigator.canPop(), isFalse);
   });
 
   testWidgets('the onboarding arrow moves between pages, not screens', (
