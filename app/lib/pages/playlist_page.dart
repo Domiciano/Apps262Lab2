@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/music_profile.dart';
-import '../theme/app_theme.dart';
 import '../widgets/info_row.dart';
-import '../widgets/playlist_cover.dart';
+import '../widgets/playlist_hero.dart';
 
 /// Page of the "Playlist" tab. No [Scaffold]: MainScreen hosts it.
 class PlaylistPage extends StatelessWidget {
@@ -20,25 +19,10 @@ class PlaylistPage extends StatelessWidget {
         children: [
           // No title here: the top bar of MainScreen already shows it.
           const SizedBox(height: 16),
-          Center(child: PlaylistCover(url: profile.coverUrl, size: 220)),
-          const SizedBox(height: 24),
-          Text(
-            profile.playlistName,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            'Playlist · ${profile.mood}',
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.textSecondary,
-              fontSize: 15,
-            ),
+          PlaylistHero(
+            name: profile.playlistName,
+            mood: profile.mood,
+            coverUrl: profile.coverUrl,
           ),
           const SizedBox(height: 32),
           InfoRow(label: 'Creada por', value: '@${profile.username}'),

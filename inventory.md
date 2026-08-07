@@ -11,6 +11,7 @@ Widgets usados en el proyecto (rama `solution`).
 - `MoodButton`
 - `PlaylistCard`
 - `PlaylistCover`
+- `PlaylistHero`
 - `PrimaryButton`
 - `ProfileHeader`
 - `SecondaryButton`
