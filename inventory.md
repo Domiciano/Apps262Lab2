@@ -62,7 +62,6 @@ Widgets usados en el proyecto (rama `solution`).
 - `Text`
 - `Icon`
 - `Image` (`Image.network`)
-- `ClipRRect`
 
 ### Entrada del usuario
 

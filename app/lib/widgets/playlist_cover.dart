@@ -16,32 +16,35 @@ class PlaylistCover extends StatelessWidget {
   Widget build(BuildContext context) {
     final source = url ?? '';
 
-    // Image.network has no borderRadius, so the rounding is done by clipping.
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: source.isEmpty
-            ? _placeholder()
-            : Image.network(
-                source,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => _placeholder(),
-              ),
+    return Container(
+      width: size,
+      height: size,
+      // The rounded corners live in the decoration, and `clipBehavior` makes
+      // the image respect them. Image.network has no borderRadius of its own.
+      // The background color doubles as the placeholder backdrop.
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppColors.field,
+        borderRadius: BorderRadius.circular(8),
       ),
+      alignment: Alignment.center,
+      child: source.isEmpty
+          ? _placeholder()
+          : Image.network(
+              source,
+              width: size,
+              height: size,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => _placeholder(),
+            ),
     );
   }
 
   Widget _placeholder() {
-    return Container(
-      color: AppColors.field,
-      alignment: Alignment.center,
-      child: Icon(
-        Icons.music_note,
-        color: AppColors.textSecondary,
-        size: size * 0.4,
-      ),
+    return Icon(
+      Icons.music_note,
+      color: AppColors.textSecondary,
+      size: size * 0.4,
     );
   }
 }
