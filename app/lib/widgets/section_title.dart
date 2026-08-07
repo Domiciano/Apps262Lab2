@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Título de sección, alineado a la izquierda.
-class TituloSeccion extends StatelessWidget {
-  const TituloSeccion({super.key, required this.texto});
+/// Left-aligned section title.
+class SectionTitle extends StatelessWidget {
+  const SectionTitle({super.key, required this.text});
 
-  final String texto;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.centerLeft,
       child: Text(
-        texto,
+        text,
         style: const TextStyle(
-          color: AppColors.textoPrincipal,
+          color: AppColors.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
         ),

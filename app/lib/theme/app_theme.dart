@@ -1,38 +1,38 @@
 import 'package:flutter/material.dart';
 
-/// Paleta de Icesi Beats.
+/// Icesi Beats color palette.
 ///
-/// Este archivo ya está listo. No necesitas modificarlo.
+/// This file is already done. You don't need to change it.
 class AppColors {
-  static const fondo = Color(0xFF121212);
-  static const superficie = Color(0xFF1E1E1E);
-  static const campo = Color(0xFF2A2A2A);
-  static const verde = Color(0xFF1DB954);
-  static const borde = Color(0xFF3E3E3E);
-  static const textoPrincipal = Color(0xFFFFFFFF);
-  static const textoSecundario = Color(0xFFB3B3B3);
+  static const background = Color(0xFF121212);
+  static const surface = Color(0xFF1E1E1E);
+  static const field = Color(0xFF2A2A2A);
+  static const green = Color(0xFF1DB954);
+  static const border = Color(0xFF3E3E3E);
+  static const textPrimary = Color(0xFFFFFFFF);
+  static const textSecondary = Color(0xFFB3B3B3);
 }
 
-ThemeData construirTema() {
+ThemeData buildTheme() {
   return ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
-    scaffoldBackgroundColor: AppColors.fondo,
+    scaffoldBackgroundColor: AppColors.background,
     fontFamily: 'Roboto',
     colorScheme: const ColorScheme.dark(
-      primary: AppColors.verde,
+      primary: AppColors.green,
       onPrimary: Colors.black,
-      surface: AppColors.fondo,
-      onSurface: AppColors.textoPrincipal,
+      surface: AppColors.background,
+      onSurface: AppColors.textPrimary,
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: AppColors.fondo,
+      backgroundColor: AppColors.background,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       centerTitle: false,
-      iconTheme: IconThemeData(color: AppColors.textoPrincipal),
+      iconTheme: IconThemeData(color: AppColors.textPrimary),
       titleTextStyle: TextStyle(
-        color: AppColors.textoPrincipal,
+        color: AppColors.textPrimary,
         fontSize: 18,
         fontWeight: FontWeight.w700,
       ),

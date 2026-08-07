@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
 
-import '../models/perfil_musical.dart';
+import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
-import '../widgets/boton_primario.dart';
-import '../widgets/fila_dato.dart';
+import '../widgets/info_row.dart';
+import '../widgets/primary_button.dart';
 
-/// Cierre del onboarding: muestra todo lo que se recolectó y entra a la app.
+/// End of the onboarding: shows everything that was collected and enters
+/// the app.
 ///
-/// Acá no se usa `pushNamed`. El onboarding terminó y el usuario no debería
-/// poder devolverse a él, así que se borra todo el historial con
-/// `pushNamedAndRemoveUntil`. Por eso Home no tiene flecha de retroceso.
-class ResumenScreen extends StatelessWidget {
-  const ResumenScreen({super.key});
+/// `pushNamed` is not used here. The onboarding is over and the user should
+/// not be able to go back to it, so the whole history is wiped with
+/// `pushNamedAndRemoveUntil`. That is why the main screen has no back arrow.
+class SummaryScreen extends StatelessWidget {
+  const SummaryScreen({super.key});
 
-  void _empezar(BuildContext context, PerfilMusical perfil) {
+  void _start(BuildContext context, MusicProfile profile) {
     Navigator.pushNamedAndRemoveUntil(
       context,
-      '/home',
-      // Devolver siempre false elimina todas las rutas anteriores.
+      '/main',
+      // Always returning false removes every previous route.
       (Route<dynamic> route) => false,
-      arguments: perfil,
+      arguments: profile,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final perfil = ModalRoute.of(context)!.settings.arguments as PerfilMusical;
+    final profile = ModalRoute.of(context)!.settings.arguments as MusicProfile;
 
     return Scaffold(
       appBar: AppBar(),
@@ -41,7 +42,7 @@ class ResumenScreen extends StatelessWidget {
                   width: 64,
                   height: 64,
                   decoration: const BoxDecoration(
-                    color: AppColors.verde,
+                    color: AppColors.green,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.check, color: Colors.black, size: 32),
@@ -51,7 +52,7 @@ class ResumenScreen extends StatelessWidget {
               const Text(
                 'Así te vamos a conocer',
                 style: TextStyle(
-                  color: AppColors.textoPrincipal,
+                  color: AppColors.textPrimary,
                   fontSize: 28,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
@@ -61,24 +62,24 @@ class ResumenScreen extends StatelessWidget {
               const Text(
                 'Puedes cambiar esto después en tu perfil',
                 style: TextStyle(
-                  color: AppColors.textoSecundario,
+                  color: AppColors.textSecondary,
                   fontSize: 15,
                 ),
               ),
               const SizedBox(height: 32),
-              FilaDato(etiqueta: 'Correo', valor: perfil.correo),
-              FilaDato(etiqueta: 'Nombre', valor: perfil.nombre),
-              FilaDato(etiqueta: 'Usuario', valor: '@${perfil.username}'),
-              FilaDato(
-                etiqueta: 'Artista favorito',
-                valor: perfil.artistaFavorito,
+              InfoRow(label: 'Correo', value: profile.email),
+              InfoRow(label: 'Nombre', value: profile.name),
+              InfoRow(label: 'Usuario', value: '@${profile.username}'),
+              InfoRow(
+                label: 'Artista favorito',
+                value: profile.favoriteArtist,
               ),
-              FilaDato(etiqueta: 'Mood', valor: perfil.mood),
-              FilaDato(etiqueta: 'Playlist', valor: perfil.nombrePlaylist),
+              InfoRow(label: 'Mood', value: profile.mood),
+              InfoRow(label: 'Playlist', value: profile.playlistName),
               const SizedBox(height: 40),
-              BotonPrimario(
-                texto: 'Empezar a escuchar',
-                onPressed: () => _empezar(context, perfil),
+              PrimaryButton(
+                text: 'Empezar a escuchar',
+                onPressed: () => _start(context, profile),
               ),
             ],
           ),

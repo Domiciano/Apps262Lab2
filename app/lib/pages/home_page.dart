@@ -1,28 +1,28 @@
 import 'package:flutter/material.dart';
 
-import '../models/perfil_musical.dart';
+import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
-import '../widgets/tarjeta_playlist.dart';
-import '../widgets/titulo_seccion.dart';
+import '../widgets/playlist_card.dart';
+import '../widgets/section_title.dart';
 
-/// PAGE DE EJEMPLO — ya está resuelta. Este es el molde de las otras dos Pages.
+/// EXAMPLE PAGE — already solved. This is the template for the other two.
 ///
-/// Una Page NO es una Screen:
+/// A Page is NOT a Screen:
 ///
-/// - NO tiene [Scaffold], ni AppBar, ni BottomNavigationBar. Vive dentro del
-///   `body` del Scaffold de la Screen que la hostea (acá, HomeScreen).
-/// - Su widget raíz es un layout normal: [SingleChildScrollView] o [Column].
-/// - No se navega hacia ella con Navigator: aparece cuando cambia el índice
-///   del BottomNavigationBar.
-/// - Recibe lo que necesita por el constructor, como cualquier componente.
-class InicioPage extends StatelessWidget {
-  const InicioPage({super.key, required this.perfil});
+/// - It has NO [Scaffold], no AppBar, no BottomNavigationBar. It lives inside
+///   the `body` of the Scaffold of the Screen hosting it (here, MainScreen).
+/// - Its root widget is a regular layout: [SingleChildScrollView] or [Column].
+/// - You never navigate to it with Navigator: it shows up when the
+///   BottomNavigationBar index changes.
+/// - It receives what it needs through its constructor, like any component.
+class HomePage extends StatelessWidget {
+  const HomePage({super.key, required this.profile});
 
-  final PerfilMusical perfil;
+  final MusicProfile profile;
 
   @override
   Widget build(BuildContext context) {
-    final primerNombre = perfil.nombre.split(' ').first;
+    final firstName = profile.name.split(' ').first;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -30,9 +30,9 @@ class InicioPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Hola, $primerNombre',
+            'Hola, $firstName',
             style: const TextStyle(
-              color: AppColors.textoPrincipal,
+              color: AppColors.textPrimary,
               fontSize: 28,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
@@ -40,37 +40,37 @@ class InicioPage extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Tu mood de hoy: ${perfil.mood}',
+            'Tu mood de hoy: ${profile.mood}',
             style: const TextStyle(
-              color: AppColors.textoSecundario,
+              color: AppColors.textSecondary,
               fontSize: 15,
             ),
           ),
           const SizedBox(height: 32),
-          const TituloSeccion(texto: 'Tu playlist'),
+          const SectionTitle(text: 'Tu playlist'),
           const SizedBox(height: 12),
-          TarjetaPlaylist(
-            nombre: perfil.nombrePlaylist,
-            mood: perfil.mood,
-            portadaUrl: perfil.portadaUrl,
+          PlaylistCard(
+            name: profile.playlistName,
+            mood: profile.mood,
+            coverUrl: profile.coverUrl,
           ),
           const SizedBox(height: 32),
-          const TituloSeccion(texto: 'Basado en tus gustos'),
+          const SectionTitle(text: 'Basado en tus gustos'),
           const SizedBox(height: 12),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.superficie,
+              color: AppColors.surface,
               borderRadius: BorderRadius.circular(8),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Radio ${perfil.artistaFavorito}',
+                  'Radio ${profile.favoriteArtist}',
                   style: const TextStyle(
-                    color: AppColors.textoPrincipal,
+                    color: AppColors.textPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
@@ -79,7 +79,7 @@ class InicioPage extends StatelessWidget {
                 const Text(
                   'Canciones parecidas a lo que te gusta',
                   style: TextStyle(
-                    color: AppColors.textoSecundario,
+                    color: AppColors.textSecondary,
                     fontSize: 14,
                   ),
                 ),

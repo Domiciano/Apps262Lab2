@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Encabezado de cada paso del onboarding: el chip verde "PASO X DE 3",
-/// el título grande y el subtítulo gris.
-class EncabezadoPaso extends StatelessWidget {
-  const EncabezadoPaso({
+/// Header of each onboarding step: the green "PASO X DE 3" chip, the big
+/// title and the grey subtitle.
+class StepHeader extends StatelessWidget {
+  const StepHeader({
     super.key,
-    required this.paso,
-    required this.titulo,
-    required this.subtitulo,
+    required this.step,
+    required this.title,
+    required this.subtitle,
   });
 
-  final int paso;
-  final String titulo;
-  final String subtitulo;
+  final int step;
+  final String title;
+  final String subtitle;
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +24,11 @@ class EncabezadoPaso extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: const BoxDecoration(
-            color: AppColors.verde,
+            color: AppColors.green,
             borderRadius: BorderRadius.all(Radius.circular(999)),
           ),
           child: Text(
-            'PASO $paso DE 3',
+            'PASO $step DE 3',
             style: const TextStyle(
               color: Colors.black,
               fontSize: 12,
@@ -39,9 +39,9 @@ class EncabezadoPaso extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          titulo,
+          title,
           style: const TextStyle(
-            color: AppColors.textoPrincipal,
+            color: AppColors.textPrimary,
             fontSize: 28,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
@@ -49,9 +49,9 @@ class EncabezadoPaso extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          subtitulo,
+          subtitle,
           style: const TextStyle(
-            color: AppColors.textoSecundario,
+            color: AppColors.textSecondary,
             fontSize: 15,
           ),
         ),

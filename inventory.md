@@ -4,32 +4,32 @@ Widgets usados en el proyecto (rama `solution`).
 
 ## Componentes propios (`lib/widgets/`)
 
-- `BotonMood`
-- `BotonPrimario`
-- `BotonSecundario`
-- `CabeceraPerfil`
-- `CampoTexto`
-- `EncabezadoPaso`
-- `FilaDato`
-- `PortadaPlaylist`
-- `TarjetaPlaylist`
-- `TituloSeccion`
+- `InfoRow`
+- `LabeledTextField`
+- `MoodButton`
+- `PlaylistCard`
+- `PlaylistCover`
+- `PrimaryButton`
+- `ProfileHeader`
+- `SecondaryButton`
+- `SectionTitle`
+- `StepHeader`
 
 ## Screens (`lib/screens/`)
 
 - `LoginScreen`
-- `Paso1Screen`
-- `Paso2Screen`
-- `Paso3Screen`
-- `ResumenScreen`
-- `HomeScreen`
-- `EditarPerfilScreen`
+- `Step1Screen`
+- `Step2Screen`
+- `Step3Screen`
+- `SummaryScreen`
+- `MainScreen`
+- `EditProfileScreen`
 
 ## Pages (`lib/pages/`)
 
-- `InicioPage`
+- `HomePage`
 - `PlaylistPage`
-- `PerfilPage`
+- `ProfilePage`
 
 ## Widgets de Flutter
 

@@ -2,20 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Avatar circular con la inicial, el nombre y el @username. Centrado.
-class CabeceraPerfil extends StatelessWidget {
-  const CabeceraPerfil({
+/// Centered circular avatar with the initial, the name and the @username.
+class ProfileHeader extends StatelessWidget {
+  const ProfileHeader({
     super.key,
-    required this.nombre,
+    required this.name,
     required this.username,
   });
 
-  final String nombre;
+  final String name;
   final String username;
 
   @override
   Widget build(BuildContext context) {
-    final inicial = nombre.isEmpty ? '?' : nombre.trim()[0].toUpperCase();
+    final initial = name.isEmpty ? '?' : name.trim()[0].toUpperCase();
 
     return Column(
       children: [
@@ -23,12 +23,12 @@ class CabeceraPerfil extends StatelessWidget {
           width: 96,
           height: 96,
           decoration: const BoxDecoration(
-            color: AppColors.verde,
+            color: AppColors.green,
             shape: BoxShape.circle,
           ),
           alignment: Alignment.center,
           child: Text(
-            inicial,
+            initial,
             style: const TextStyle(
               color: Colors.black,
               fontSize: 40,
@@ -38,10 +38,10 @@ class CabeceraPerfil extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(
-          nombre.isEmpty ? 'Sin nombre' : nombre,
+          name.isEmpty ? 'Sin nombre' : name,
           textAlign: TextAlign.center,
           style: const TextStyle(
-            color: AppColors.textoPrincipal,
+            color: AppColors.textPrimary,
             fontSize: 24,
             fontWeight: FontWeight.w700,
           ),
@@ -50,7 +50,7 @@ class CabeceraPerfil extends StatelessWidget {
         Text(
           '@$username',
           style: const TextStyle(
-            color: AppColors.textoSecundario,
+            color: AppColors.textSecondary,
             fontSize: 14,
           ),
         ),
