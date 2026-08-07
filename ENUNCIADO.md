@@ -52,6 +52,7 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 | `SecondaryButton` | Botón con borde, fondo transparente |
 | `MoodButton` | Botón de mood, cambia de color según `seleccionado` |
 | `StepHeader` | El chip "PASO X DE 3" + título + subtítulo |
+| `HighlightCard` | Tarjeta de ancho completo con título y subtítulo |
 | `InfoRow` | Una línea "etiqueta ─── valor" con separador |
 | `PlaylistCover` | Cuadrado con la portada (aguanta URLs inválidas) |
 | `PlaylistCard` | Portada + nombre + mood en horizontal |
