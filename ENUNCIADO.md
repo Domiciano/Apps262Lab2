@@ -102,8 +102,8 @@ encimados, o con un fondo que tapa al de la Screen que la hostea.
 
 ## 4. Las 8 partes
 
-Cada archivo que te toca tiene, arriba, un comentario con el detalle de lo que debe
-hacer. Los tiempos son una guía para que sepas si vas bien.
+El detalle de cada archivo está en la sección 5. Los tiempos son una guía para que
+sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
@@ -140,7 +140,189 @@ widget es `LabeledTextField` hoy.
 
 Cuando lo arregles, agrega también el `dispose()` que libera el controller.
 
-## 5. Reflexión (entrégala en el README)
+## 5. Detalle por archivo
+
+El código viene sin comentarios de instrucciones. El detalle de cada archivo que te
+toca está acá.
+
+### Parte 1 — `lib/main.dart`
+
+Reemplaza `home:` por `initialRoute:` y `routes:`. Cuando usas `routes` **no** se
+declara `home`, y la ruta `'/'` es la pantalla inicial.
+
+```
+'/'             -> LoginScreen()
+'/onboarding'   -> OnboardingScreen()
+'/main'         -> MainScreen()
+'/edit-profile' -> EditProfileScreen()
+```
+
+Son solo cuatro rutas porque los tres pasos y el resumen son Pages, no Screens.
+Mientras no hagas esto, el botón "Entrar" del login falla: navega a una ruta que
+todavía no existe.
+
+### Parte 2 — `lib/pages/step2_page.dart`
+
+Molde: `step1_page.dart`. Mockup: `mockups/03-paso2.png`.
+Es una Page: **sin `Scaffold` y sin AppBar** — esos son de `OnboardingScreen`.
+
+1. Un `StepHeader` con `step: 2`, título "¿Qué te mueve?" y subtítulo
+   "Con esto armamos tus recomendaciones".
+2. Un `LabeledTextField` con label "Artista favorito" y hint "Bad Bunny".
+3. Debajo, un `Wrap` con `spacing: 12` y tres `MoodButton`: "Chill", "Fiesta" y
+   "Enfoque". (Un `Row` también sirve, pero en pantallas angostas los tres botones
+   no caben en una línea y se desborda.) Solo uno puede estar seleccionado a la vez:
+   guarda cuál en un campo del State y actualízalo con `setState`.
+4. Un `PrimaryButton` "Continuar" que agregue el artista y el mood a
+   `widget.profile` con `copyWith` y entregue el resultado a `widget.onContinue`.
+
+⚠️ Al tocar un botón de mood se borra el artista que acabas de escribir.
+**No lo arregles todavía.** Anota cuándo pasa. Se resuelve en la parte 8.
+
+### Parte 3 — `lib/pages/step3_page.dart`
+
+Mockup: `mockups/04-paso3.png`. Es una Page, y su raíz es un
+`SingleChildScrollView` porque el contenido no cabe en un celular.
+
+1. Un `StepHeader` con `step: 3`, título "Tu primera playlist" y subtítulo
+   "Dale un nombre y una portada".
+2. Un `LabeledTextField` "Nombre de la playlist" (hint "Chill Vibes Songs").
+3. Un `LabeledTextField` "URL de la portada" (hint "https://picsum.photos/300",
+   `icon: Icons.link`).
+4. Un `SecondaryButton` "Previsualizar" que muestre esa imagen en un
+   `PlaylistCover` de `size: 180`, centrado. Para que la portada cambie tienes que
+   guardar la URL en un campo del State y llamar `setState`.
+5. Un `PrimaryButton` "Continuar" que agregue el nombre y la portada con `copyWith`
+   y entregue el resultado a `widget.onContinue`.
+
+Si la URL no carga, `PlaylistCover` ya muestra un icono de nota musical: no tienes
+que manejar ese error.
+
+### Parte 4 — `lib/pages/summary_page.dart`
+
+Mockup: `mockups/05-resumen.png`. Es una Page con raíz `SingleChildScrollView`.
+Puede ser `StatelessWidget`: no tiene nada que recordar.
+
+1. Un círculo verde de 64 con un check negro, el título "Así te vamos a conocer" y
+   el subtítulo "Puedes cambiar esto después en tu perfil".
+2. Seis `InfoRow`, uno por campo del perfil: Correo, Nombre, Usuario, Artista
+   favorito, Mood y Playlist.
+3. Un `PrimaryButton` "Empezar a escuchar" cuyo `onPressed` sea `onStart`.
+
+⚠️ Esta Page **no navega**. Mira quién lo hace: el método `_start` de
+`onboarding_screen.dart`. El onboarding terminó y el usuario no debe poder
+devolverse, así que se borra todo el historial con `pushNamedAndRemoveUntil` y su
+`(route) => false`.
+
+Cómo compruebas que quedó bien: al llegar a la pantalla principal **no** debe haber
+flecha de retroceso.
+
+### Parte 5 — `lib/screens/main_screen.dart`
+
+Mockups: `06-home-inicio.png`, `07-home-playlist.png`, `08-home-perfil.png`.
+Molde: `onboarding_screen.dart`, que hace lo mismo con sus cuatro Pages.
+
+1. `StatefulWidget` con `int _currentIndex = 0`.
+2. Recibe el `MusicProfile` con
+   `ModalRoute.of(context)!.settings.arguments as MusicProfile`.
+3. En el `body`, muestra la Page del índice: 0 → `HomePage`, 1 → `PlaylistPage`,
+   2 → `ProfilePage`. A las tres les pasas el perfil por el constructor.
+4. Un `AppTopBar` en el `appBar` del `Scaffold`, con el título del tab activo:
+   'Inicio', 'Tu playlist' o 'Perfil'. El título es de la Screen, no de las Pages;
+   por eso la barra se queda quieta mientras el body cambia.
+5. Un `BottomNavigationBar` con **exactamente 3 items**: "Inicio" (`Icons.home`),
+   "Playlist" (`Icons.music_note`) y "Perfil" (`Icons.person`), con
+   `currentIndex: _currentIndex` y un `onTap` que llame `setState`.
+   Usa `type: BottomNavigationBarType.fixed`, si no Flutter esconde las etiquetas
+   de los items inactivos.
+
+### Parte 6 — `lib/pages/playlist_page.dart` y `lib/pages/profile_page.dart`
+
+Molde: `home_page.dart`. Las dos son Pages: **sin `Scaffold`**, raíz
+`SingleChildScrollView`.
+
+**`PlaylistPage`** (mockup `07-home-playlist.png`):
+
+1. Un `PlaylistHero` con `profile.playlistName`, `profile.mood` y
+   `profile.coverUrl`. Ya dibuja la portada grande, el nombre y la línea
+   "Playlist · mood", así que no escribes nada de eso a mano.
+2. Dos `InfoRow`: "Creada por" → `'@${profile.username}'` e "Inspirada en" →
+   `profile.favoriteArtist`.
+
+Sin título: el `AppTopBar` de `MainScreen` ya muestra "Tu playlist".
+
+**`ProfilePage`** (mockup `08-home-perfil.png`):
+
+1. Un `ProfileHeader` con `profile.name` y `profile.username`.
+2. Cuatro `InfoRow`: "Correo", "Artista favorito", "Mood" y "Playlist".
+3. Un `SecondaryButton` "Editar perfil" con `fullWidth: true`, cuyo `onPressed`
+   sea `onEdit`.
+4. Debajo, otro `SecondaryButton` "Cerrar sesión" con `fullWidth: true`, cuyo
+   `onPressed` sea `onSignOut`.
+
+Fíjate en que esta Page tampoco navega: recibe `onEdit` y `onSignOut` y los llama.
+Quien navega es `MainScreen`.
+
+### Parte 7 — `lib/screens/edit_profile_screen.dart` + el `await` en `MainScreen`
+
+Es la única pantalla que **devuelve** un valor. Visualmente es el paso 1, con
+AppBar "Editar perfil" y un botón "Guardar".
+
+1. Recibe el `MusicProfile` actual con `ModalRoute`.
+2. Dos `LabeledTextField`: "Nombre completo" y "Nombre de usuario", usando los
+   valores actuales como hint.
+3. Un `PrimaryButton` "Guardar" que arme el perfil actualizado con `copyWith` y lo
+   devuelva: `Navigator.pop(context, updatedProfile);`
+
+El segundo argumento de `pop` es el valor de retorno. Del otro lado, `MainScreen`
+lo espera con `await`. Para guardarlo necesita un campo que empieza en `null` y le
+gana al argumento original cuando se llena:
+
+```dart
+MusicProfile? _editedProfile;
+
+@override
+Widget build(BuildContext context) {
+  final original = ModalRoute.of(context)!.settings.arguments as MusicProfile;
+  final profile = _editedProfile ?? original;
+  ...
+}
+
+Future<void> _editProfile(MusicProfile profile) async {
+  final result = await Navigator.pushNamed(
+    context, '/edit-profile', arguments: profile,
+  );
+  if (!mounted) return;
+  if (result != null) {
+    setState(() => _editedProfile = result as MusicProfile);
+  }
+}
+```
+
+Dos trampas de ese método:
+
+- **No** puedes escribir `pushNamed<MusicProfile>(...)`. Las rutas de la tabla
+  `routes` de `MaterialApp` producen un `MaterialPageRoute<dynamic>`, y ese tipo no
+  se deja convertir. Se pide sin tipo y se le hace cast al resultado, igual que con
+  `arguments`.
+- Si el usuario se devuelve con la flecha en vez de guardar, llega `null`. Por eso
+  se pregunta antes de tocar el estado.
+
+`MainScreen` también le pasa a `ProfilePage` un `onSignOut`, que vuelve al login
+borrando todo el historial — el mismo `pushNamedAndRemoveUntil` del resumen, pero en
+sentido contrario:
+
+```dart
+void _signOut() {
+  Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+}
+```
+
+### Parte 8 — `lib/components/labeled_text_field.dart`
+
+El arreglo del bug. Ver la sección siguiente.
+
+## 6. Reflexión (entrégala en el README)
 
 Responde en máximo 10 líneas:
 
@@ -151,7 +333,7 @@ Responde en máximo 10 líneas:
 3. ¿Por qué un componente que maneja input **tiene que ser** un `StatefulWidget`?
    ¿Qué pasa si nunca llamas a `dispose()`?
 
-## 6. Restricciones
+## 7. Restricciones
 
 - **Sin listas.** Nada de `ListView`, `.map()` ni `for` sobre colecciones. Todo lo que
   necesitas mostrar cabe en widgets escritos uno por uno.
@@ -161,13 +343,13 @@ Responde en máximo 10 líneas:
   la pila de navegación.
 - Los datos viven en memoria. No hay backend ni persistencia.
 
-## 7. Entregables
+## 8. Entregables
 
 1. El repositorio con tu solución.
 2. Un `README.md` con una captura de cada pantalla.
-3. La reflexión de la sección 5 dentro de ese `README.md`.
+3. La reflexión de la sección 6 dentro de ese `README.md`.
 
-## 8. Rúbrica (100 pts)
+## 9. Rúbrica (100 pts)
 
 | Criterio | Pts |
 |---|---|
@@ -182,7 +364,7 @@ Responde en máximo 10 líneas:
 | `LabeledTextField` convertido a `StatefulWidget` con `dispose()` | 5 |
 | Reflexión escrita | 5 |
 
-## 9. Cómo correr el proyecto
+## 10. Cómo correr el proyecto
 
 ```bash
 cd app
