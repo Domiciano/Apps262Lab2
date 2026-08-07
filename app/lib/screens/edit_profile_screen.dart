@@ -1,15 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../components/labeled_text_field.dart';
+import '../components/primary_button.dart';
 import '../models/music_profile.dart';
-import '../widgets/labeled_text_field.dart';
-import '../widgets/primary_button.dart';
 
-/// The only screen that RETURNS a value.
-///
-/// It receives the current profile as an argument and, on save, closes itself
-/// handing the updated profile back to whoever opened it, with
-/// `Navigator.pop(context, value)`. On the other side, [MainScreen] is waiting
-/// for it with `await`.
+/// Profile editor. Returns the updated profile with pop.
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
 
@@ -22,13 +17,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   String _username = '';
 
   void _save(MusicProfile profile) {
-    // Whatever the user leaves blank stays as it was.
     final updated = profile.copyWith(
       name: _name.isEmpty ? profile.name : _name,
       username: _username.isEmpty ? profile.username : _username,
     );
 
-    // The second argument of pop is the return value.
     Navigator.pop(context, updated);
   }
 

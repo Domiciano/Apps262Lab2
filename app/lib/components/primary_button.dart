@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Full-width green button. The main action of each screen.
+/// Full-width green button. The main action of a screen.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,

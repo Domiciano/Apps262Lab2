@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../components/info_row.dart';
+import '../components/primary_button.dart';
 import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
-import '../widgets/info_row.dart';
-import '../widgets/primary_button.dart';
 
-/// Last onboarding page: shows everything that was collected.
-///
-/// It is a [StatelessWidget] because it has nothing to remember: it only
-/// paints the profile it receives and reports the button press through
-/// [onStart]. The one that actually navigates is [OnboardingScreen].
+/// Summary of everything collected in the onboarding.
 class SummaryPage extends StatelessWidget {
   const SummaryPage({
     super.key,
@@ -19,7 +15,6 @@ class SummaryPage extends StatelessWidget {
 
   final MusicProfile profile;
 
-  /// Called when the user presses "Empezar a escuchar".
   final Function() onStart;
 
   @override

@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Full-width card on an elevated surface, with a title and a subtitle.
-///
-/// Used for the recommendation block on the home tab.
+/// Full-width card with a title and a subtitle.
 class HighlightCard extends StatelessWidget {
   const HighlightCard({
     super.key,

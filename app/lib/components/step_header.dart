@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Header of each onboarding step: the green "PASO X DE 3" chip, the big
-/// title and the grey subtitle.
+/// Step chip, title and subtitle of an onboarding step.
 class StepHeader extends StatelessWidget {
   const StepHeader({
     super.key,

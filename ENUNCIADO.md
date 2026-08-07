@@ -42,7 +42,7 @@ de por medio, solo un índice que cambia con `setState`.
 El repositorio trae **todos los componentes hechos**. No tienes que maquetar ni pelear
 con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegación.
 
-### Componentes (`lib/widgets/`) — todos listos
+### Componentes (`lib/components/`) — todos listos
 
 | Componente | Para qué sirve |
 |---|---|
@@ -107,7 +107,7 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
-| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/widgets/`. Lee `onboarding_screen.dart` y `step1_page.dart`. |
+| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/components/`. Lee `onboarding_screen.dart` y `step1_page.dart`. |
 | 1 | 0:10–0:15 | `main.dart` | Registra las 4 rutas |
 | 2 | 0:15–0:35 | `pages/step2_page.dart` | Artista favorito + los 3 botones de mood |
 | 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
@@ -115,7 +115,7 @@ hacer. Los tiempos son una guía para que sepas si vas bien.
 | 5 | 1:00–1:20 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
 | 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
 | 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:50–2:00 | `widgets/labeled_text_field.dart` | **El arreglo** + la reflexión |
+| 8 | 1:50–2:00 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
@@ -134,7 +134,7 @@ campo de texto **después** de elegir el mood.
 
 En el Paso 3 el botón "Previsualizar" te va a mostrar el mismo problema.
 
-Tu tarea es arreglar `lib/widgets/labeled_text_field.dart` de una sola vez, para todas las
+Tu tarea es arreglar `lib/components/labeled_text_field.dart` de una sola vez, para todas las
 pantallas que piden datos. Pista: mira dónde está creado el `TextEditingController` y qué tipo de
 widget es `LabeledTextField` hoy.
 

@@ -3,11 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'playlist_cover.dart';
 
-/// Large centered presentation of a playlist: the cover, its name and its
-/// mood underneath.
-///
-/// It is the big version of [PlaylistCard], for when the playlist is the main
-/// content of the page instead of one more row.
+/// Large centered presentation of a playlist.
 class PlaylistHero extends StatelessWidget {
   const PlaylistHero({
     super.key,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Outlined button with a transparent background. For lower-weight actions.
+/// Outlined button with a transparent background.
 class SecondaryButton extends StatelessWidget {
   const SecondaryButton({
     super.key,
@@ -14,7 +14,6 @@ class SecondaryButton extends StatelessWidget {
   final String text;
   final Function() onPressed;
 
-  /// When false the button only takes the width its text needs.
   final bool fullWidth;
 
   @override

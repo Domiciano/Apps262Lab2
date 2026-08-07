@@ -4,7 +4,7 @@ Todo lo que aparece en el código de la solución.
 
 ---
 
-## 1. Componentes propios (`lib/widgets/`)
+## 1. Componentes (`lib/components/`)
 
 | Componente | Para qué sirve |
 |---|---|
@@ -123,5 +123,4 @@ El `?` significa "puede venir sin valor".
 | `Color` / `IconData` | colores de `AppColors` e iconos de `Icons` |
 | `Size` | lo devuelve `preferredSize` de `AppTopBar` |
 | `PreferredSizeWidget` | lo implementa `AppTopBar` para poder ir en el `appBar` del `Scaffold` |
-| `Route<dynamic>` | el parámetro del predicado de `pushNamedAndRemoveUntil` |
 | `Future<void>` | lo devuelve `_editProfile`, el método `async` que espera el resultado del editor |

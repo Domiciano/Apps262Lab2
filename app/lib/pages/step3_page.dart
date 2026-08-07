@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../components/labeled_text_field.dart';
+import '../components/playlist_cover.dart';
+import '../components/primary_button.dart';
+import '../components/secondary_button.dart';
+import '../components/step_header.dart';
 import '../models/music_profile.dart';
-import '../widgets/labeled_text_field.dart';
-import '../widgets/playlist_cover.dart';
-import '../widgets/primary_button.dart';
-import '../widgets/secondary_button.dart';
-import '../widgets/step_header.dart';
 
-/// Onboarding step 3: name and cover of the first playlist.
-///
-/// The preview button needs `setState`: the cover only changes when the URL
-/// currently shown is stored in the State.
+/// Onboarding step 3: playlist name and cover.
 class Step3Page extends StatefulWidget {
   const Step3Page({
     super.key,
@@ -29,8 +26,6 @@ class _Step3PageState extends State<Step3Page> {
   String _playlistName = '';
   String _coverUrl = '';
 
-  /// The URL currently shown in the preview. It is different from [_coverUrl]:
-  /// it only updates when the user presses the preview button.
   String _previewUrl = '';
 
   void _preview() {

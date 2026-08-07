@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../components/info_row.dart';
+import '../components/playlist_hero.dart';
 import '../models/music_profile.dart';
-import '../widgets/info_row.dart';
-import '../widgets/playlist_hero.dart';
 
-/// Page of the "Playlist" tab. No [Scaffold]: MainScreen hosts it.
+/// Page of the Playlist tab.
 class PlaylistPage extends StatelessWidget {
   const PlaylistPage({super.key, required this.profile});
 
@@ -17,7 +17,6 @@ class PlaylistPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // No title here: the top bar of MainScreen already shows it.
           const SizedBox(height: 16),
           PlaylistHero(
             name: profile.playlistName,

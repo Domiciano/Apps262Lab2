@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../components/labeled_text_field.dart';
+import '../components/mood_button.dart';
+import '../components/primary_button.dart';
+import '../components/step_header.dart';
 import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
-import '../widgets/labeled_text_field.dart';
-import '../widgets/mood_button.dart';
-import '../widgets/primary_button.dart';
-import '../widgets/step_header.dart';
 
 /// Onboarding step 2: favorite artist and mood.
-///
-/// Same pattern as step 1: RECEIVE → COMPLETE → REPORT BACK.
-///
-/// The mood buttons need `setState` to repaint when the selection changes.
 class Step2Page extends StatefulWidget {
   const Step2Page({
     super.key,

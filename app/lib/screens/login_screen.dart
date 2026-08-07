@@ -1,19 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../components/labeled_text_field.dart';
+import '../components/primary_button.dart';
 import '../theme/app_theme.dart';
-import '../widgets/labeled_text_field.dart';
-import '../widgets/primary_button.dart';
 
-/// EXAMPLE SCREEN — already solved. Read it carefully before you start.
-///
-/// Notice three things:
-///
-/// 1. It is a Screen: its root widget is a [Scaffold].
-/// 2. It keeps what the user types in plain fields (`_email`, `_password`).
-///    There is no `TextEditingController` anywhere: the [LabeledTextField]
-///    component takes care of that.
-/// 3. On sign in, it sends the email to [OnboardingScreen] through
-///    `arguments`. That String is the first piece of data of the onboarding.
+/// Entry screen. Sends the email to the onboarding.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -26,7 +17,6 @@ class _LoginScreenState extends State<LoginScreen> {
   String _password = '';
 
   void _signIn() {
-    // Any password works: this is a lab, there is no backend.
     if (_email.isEmpty || _password.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Escribe tu correo y tu contraseña')),
@@ -34,7 +24,6 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    // The email travels to the onboarding as an argument.
     Navigator.pushNamed(context, '/onboarding', arguments: _email);
   }
 

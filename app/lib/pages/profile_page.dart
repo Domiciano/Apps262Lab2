@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../components/info_row.dart';
+import '../components/profile_header.dart';
+import '../components/secondary_button.dart';
 import '../models/music_profile.dart';
-import '../widgets/info_row.dart';
-import '../widgets/profile_header.dart';
-import '../widgets/secondary_button.dart';
 
-/// Page of the "Perfil" tab. No [Scaffold]: MainScreen hosts it.
-///
-/// This Page does NOT navigate on its own: it receives [onEdit] and
-/// [onSignOut] and calls them. The one that navigates is [MainScreen].
+/// Page of the Perfil tab.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({
     super.key,
@@ -19,10 +16,8 @@ class ProfilePage extends StatelessWidget {
 
   final MusicProfile profile;
 
-  /// Called by the "Editar perfil" button. Implemented by [MainScreen].
   final Function() onEdit;
 
-  /// Called by the "Cerrar sesión" button. Implemented by [MainScreen].
   final Function() onSignOut;
 
   @override

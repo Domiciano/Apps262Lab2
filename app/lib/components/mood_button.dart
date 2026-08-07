@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 
-/// Mood button. Changes color depending on [isSelected].
-///
-/// The component does NOT decide which one is selected: that is handled by the
-/// screen using it.
+/// Pill button that changes color depending on isSelected.
 class MoodButton extends StatelessWidget {
   const MoodButton({
     super.key,

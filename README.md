@@ -34,7 +34,7 @@ Las apps de macOS arrancan sin permiso de red saliente, y sin esa entitlement el
 
 ## Nota para el profesor — el bug plantado
 
-En la rama `main`, `lib/widgets/labeled_text_field.dart` es un `StatelessWidget` que crea su
+En la rama `main`, `lib/components/labeled_text_field.dart` es un `StatelessWidget` que crea su
 `TextEditingController` **dentro de `build()`**. Es intencional.
 
 En el Login y en el Paso 1 nadie llama `setState`, así que nada se reconstruye y el

@@ -10,6 +10,7 @@ void main() {
   runApp(const IcesiBeatsApp());
 }
 
+/// Application root and route table.
 class IcesiBeatsApp extends StatelessWidget {
   const IcesiBeatsApp({super.key});
 
@@ -20,12 +21,6 @@ class IcesiBeatsApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
 
-      // With `routes` you do NOT declare `home`. The '/' route is the initial
-      // screen.
-      //
-      // There are only four routes because the three onboarding steps and the
-      // summary are Pages, not Screens: OnboardingScreen hosts them and you
-      // move between them by changing an index, not with the Navigator.
       initialRoute: '/',
       routes: {
         '/': (context) => const LoginScreen(),
