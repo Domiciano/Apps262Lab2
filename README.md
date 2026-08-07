@@ -23,8 +23,14 @@ git checkout solution  # solución del profesor
 ```bash
 cd app
 flutter pub get
-flutter run
+flutter run           # o: flutter run -d macos
 ```
+
+Plataformas habilitadas: Android, iOS, macOS y web.
+
+En `macos/Runner/*.entitlements` viene activado `com.apple.security.network.client`.
+Las apps de macOS arrancan sin permiso de red saliente, y sin esa entitlement el
+`Image.network` de `PortadaPlaylist` no puede descargar la portada del Paso 3.
 
 ## Nota para el profesor — el bug plantado
 

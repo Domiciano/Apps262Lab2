@@ -172,6 +172,12 @@ flutter pub get
 flutter run
 ```
 
+El proyecto corre en Android, iOS, macOS y web. Para escritorio:
+
+```bash
+flutter run -d macos
+```
+
 ### Autoevaluación
 
 El proyecto trae un test que recorre el flujo completo:
