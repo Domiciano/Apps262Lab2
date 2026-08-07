@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/music_profile.dart';
 import '../theme/app_theme.dart';
+import '../widgets/highlight_card.dart';
 import '../widgets/playlist_card.dart';
 import '../widgets/section_title.dart';
 
@@ -57,34 +58,9 @@ class HomePage extends StatelessWidget {
           const SizedBox(height: 32),
           const SectionTitle(text: 'Basado en tus gustos'),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: AppColors.surface,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Radio ${profile.favoriteArtist}',
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Canciones parecidas a lo que te gusta',
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 14,
-                  ),
-                ),
-              ],
-            ),
+          HighlightCard(
+            title: 'Radio ${profile.favoriteArtist}',
+            subtitle: 'Canciones parecidas a lo que te gusta',
           ),
         ],
       ),
