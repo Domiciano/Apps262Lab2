@@ -43,17 +43,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
+  Widget _currentPage(String email) {
+    final profile = _profile;
+    if (profile == null) {
+      return Step1Page(email: email, onContinue: _goToNextStep);
+    }
+    if (_currentStep == 0) {
+      return Step1Page(email: email, onContinue: _goToNextStep);
+    }
+    if (_currentStep == 1) {
+      return Step2Page(profile: profile, onContinue: _goToNextStep);
+    }
+    if (_currentStep == 2) {
+      return Step3Page(profile: profile, onContinue: _goToNextStep);
+    }
+    return SummaryPage(profile: profile, onStart: () => _start(profile));
+  }
+
   @override
   Widget build(BuildContext context) {
     final email = ModalRoute.of(context)!.settings.arguments as String;
-    final profile = _profile ?? MusicProfile(email: email);
-
-    final pages = [
-      Step1Page(profile: profile, onContinue: _goToNextStep),
-      Step2Page(profile: profile, onContinue: _goToNextStep),
-      Step3Page(profile: profile, onContinue: _goToNextStep),
-      SummaryPage(profile: profile, onStart: () => _start(profile)),
-    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -63,7 +72,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         ),
       ),
       resizeToAvoidBottomInset: false,
-      body: SafeArea(child: pages[_currentStep]),
+      body: SafeArea(child: _currentPage(email)),
     );
   }
 }

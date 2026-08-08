@@ -41,7 +41,7 @@ Los 13 vienen hechos. Tu trabajo es ensamblarlos.
 | `Step2Page` | `OnboardingScreen` | ⬜ la haces tú |
 | `Step3Page` | `OnboardingScreen` | ⬜ la haces tú |
 | `SummaryPage` | `OnboardingScreen` | ⬜ la haces tú |
-| `HomePage` | `MainScreen` | ✅ dada — molde de Page |
+| `HomePage` | `MainScreen` | ⬜ la haces tú |
 | `PlaylistPage` | `MainScreen` | ⬜ la haces tú |
 | `ProfilePage` | `MainScreen` | ⬜ la haces tú |
 
@@ -117,7 +117,7 @@ El `?` significa "puede venir sin valor".
 
 | Tipo | Qué es |
 |---|---|
-| `MusicProfile` | el modelo que se va llenando durante el onboarding, con `copyWith` |
+| `MusicProfile` | el modelo que se va llenando durante el onboarding — lo diseña usted |
 
 ### De Flutter
 

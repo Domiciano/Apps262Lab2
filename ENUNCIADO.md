@@ -67,7 +67,6 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 - **`lib/screens/onboarding_screen.dart`** — **el molde de Screen anfitriona**. Hostea
   cuatro Pages, guarda el índice y el perfil, y las Pages le reportan con un callback.
   Es exactamente lo que vas a replicar en `MainScreen`.
-- **`lib/pages/home_page.dart`** — el molde de una Page de contenido.
 
 ### Modelo
 
@@ -107,13 +106,13 @@ sepas si vas bien.
 |---|---|---|---|
 | 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/components/`. Lee `onboarding_screen.dart`. |
 | 1 | 0:10–0:15 | `main.dart` | Registra las 4 rutas |
-| 2 | 0:15–0:40 | `pages/step1_page.dart`, `pages/step2_page.dart` | Los dos primeros pasos del onboarding |
+| 2 | 0:15–0:40 | `models/music_profile.dart`, `pages/step1_page.dart`, `pages/step2_page.dart` | El modelo y los dos primeros pasos |
 | 3 | 0:40–0:55 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
 | 4 | 0:55–1:05 | `pages/summary_page.dart` | Las 6 filas + el botón final |
 | 5 | 1:05–1:25 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
-| 6 | 1:25–1:40 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
-| 7 | 1:40–1:55 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:55–2:05 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
+| 6 | 1:25–1:45 | `pages/home_page.dart`, `pages/playlist_page.dart`, `pages/profile_page.dart` | Las tres Pages de los tabs + "Cerrar sesión" |
+| 7 | 1:45–2:00 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
+| 8 | 2:00–2:10 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
