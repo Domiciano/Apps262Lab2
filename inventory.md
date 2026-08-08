@@ -37,7 +37,7 @@ Los 13 vienen hechos. Tu trabajo es ensamblarlos.
 
 | Page | Hosteada por | Estado |
 |---|---|---|
-| `Step1Page` | `OnboardingScreen` | ✅ dada — molde de paso |
+| `Step1Page` | `OnboardingScreen` | ⬜ la haces tú |
 | `Step2Page` | `OnboardingScreen` | ⬜ la haces tú |
 | `Step3Page` | `OnboardingScreen` | ⬜ la haces tú |
 | `SummaryPage` | `OnboardingScreen` | ⬜ la haces tú |

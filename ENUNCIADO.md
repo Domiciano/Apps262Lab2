@@ -67,8 +67,6 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 - **`lib/screens/onboarding_screen.dart`** — **el molde de Screen anfitriona**. Hostea
   cuatro Pages, guarda el índice y el perfil, y las Pages le reportan con un callback.
   Es exactamente lo que vas a replicar en `MainScreen`.
-- **`lib/pages/step1_page.dart`** — **el molde de paso**. El patrón que vas a repetir
-  en los pasos 2 y 3: RECIBIR → COMPLETAR → REPORTAR.
 - **`lib/pages/home_page.dart`** — el molde de una Page de contenido.
 
 ### Modelo
@@ -107,15 +105,15 @@ sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
-| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/components/`. Lee `onboarding_screen.dart` y `step1_page.dart`. |
+| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/components/`. Lee `onboarding_screen.dart`. |
 | 1 | 0:10–0:15 | `main.dart` | Registra las 4 rutas |
-| 2 | 0:15–0:35 | `pages/step2_page.dart` | Artista favorito + los 3 botones de mood |
-| 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
-| 4 | 0:50–1:00 | `pages/summary_page.dart` | Las 6 filas + el botón final |
-| 5 | 1:00–1:20 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
-| 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
-| 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:50–2:00 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
+| 2 | 0:15–0:40 | `pages/step1_page.dart`, `pages/step2_page.dart` | Los dos primeros pasos del onboarding |
+| 3 | 0:40–0:55 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
+| 4 | 0:55–1:05 | `pages/summary_page.dart` | Las 6 filas + el botón final |
+| 5 | 1:05–1:25 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
+| 6 | 1:25–1:40 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
+| 7 | 1:40–1:55 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
+| 8 | 1:55–2:05 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
@@ -161,10 +159,19 @@ Son solo cuatro rutas porque los tres pasos y el resumen son Pages, no Screens.
 Mientras no hagas esto, el botón "Entrar" del login falla: navega a una ruta que
 todavía no existe.
 
-### Parte 2 — `lib/pages/step2_page.dart`
+### Parte 2 — `lib/pages/step1_page.dart` y `lib/pages/step2_page.dart`
 
-Molde: `step1_page.dart`. Mockup: `mockups/03-paso2.png`.
-Es una Page: **sin `Scaffold` y sin AppBar** — esos son de `OnboardingScreen`.
+Mockups: `mockups/02-paso1.png` y `mockups/03-paso2.png`.
+Son Pages: **sin `Scaffold` y sin AppBar** — esos son de `OnboardingScreen`.
+
+Los dos pasos siguen el mismo patrón: **reciben** el perfil por constructor, lo
+**completan** con `copyWith` y lo **reportan** por `onContinue`. `OnboardingScreen`
+—que sí viene resuelta— muestra el otro lado de ese contrato.
+
+**`Step1Page`** pide el nombre completo y el nombre de usuario, con dos
+`LabeledTextField`, un `StepHeader` de paso 1 y un `PrimaryButton` "Continuar".
+
+**`Step2Page`**:
 
 1. Un `StepHeader` con `step: 2`, título "¿Qué te mueve?" y subtítulo
    "Con esto armamos tus recomendaciones".
