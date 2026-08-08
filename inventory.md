@@ -28,8 +28,9 @@ Los 13 vienen hechos. Tu trabajo es ensamblarlos.
 
 | Screen | Estado |
 |---|---|
+| `ComponentsGalleryScreen` | ✅ dada — galería de los 13 componentes |
 | `LoginScreen` | ✅ dada |
-| `OnboardingScreen` | ✅ dada — molde de Screen anfitriona |
+| `OnboardingScreen` | ⬜ la haces tú |
 | `MainScreen` | ⬜ la haces tú |
 | `EditProfileScreen` | ⬜ la haces tú |
 
@@ -117,7 +118,7 @@ El `?` significa "puede venir sin valor".
 
 | Tipo | Qué es |
 |---|---|
-| `MusicProfile` | el modelo que se va llenando durante el onboarding — lo diseña usted |
+| `MusicProfile` | el modelo del onboarding — **viene vacío, lo diseña usted** |
 
 ### De Flutter
 

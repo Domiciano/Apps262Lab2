@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/login_screen.dart';
+import 'screens/components_gallery_screen.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -17,7 +17,7 @@ class IcesiBeatsApp extends StatelessWidget {
       title: 'Icesi Beats',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),
-      home: const LoginScreen(),
+      home: const ComponentsGalleryScreen(),
     );
   }
 }
