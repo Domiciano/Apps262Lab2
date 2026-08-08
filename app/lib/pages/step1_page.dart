@@ -9,11 +9,11 @@ import '../models/music_profile.dart';
 class Step1Page extends StatefulWidget {
   const Step1Page({
     super.key,
-    required this.profile,
+    required this.email,
     required this.onContinue,
   });
 
-  final MusicProfile profile;
+  final String email;
 
   final Function(MusicProfile) onContinue;
 
@@ -33,12 +33,9 @@ class _Step1PageState extends State<Step1Page> {
       return;
     }
 
-    final updated = widget.profile.copyWith(
-      name: _name,
-      username: _username,
+    widget.onContinue(
+      MusicProfile(email: widget.email, name: _name, username: _username),
     );
-
-    widget.onContinue(updated);
   }
 
   @override
