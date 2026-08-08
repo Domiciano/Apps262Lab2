@@ -15,9 +15,8 @@ para conocerlo, le muestra un resumen y lo deja en la pantalla principal.
 Login ──pushNamed('/onboarding', arguments: correo)──►  un String simple
   │
   ├─ OnboardingScreen   (una sola Screen, cuatro Pages)
-  │     Step1Page ──onContinue(profile.copyWith(...))──► Step2Page
-  │     Step2Page ──onContinue(profile.copyWith(...))──► Step3Page
-  │     Step3Page ──onContinue(profile.copyWith(...))──► SummaryPage
+  │     Step1Page ──► Step2Page ──► Step3Page ──► SummaryPage
+  │       (los tres van llenando el mismo MusicProfile)
   │     SummaryPage ──pushNamedAndRemoveUntil('/main', (r) => false)──►
   │
   └─ MainScreen         (una sola Screen, tres Pages)
@@ -28,7 +27,7 @@ Login ──pushNamed('/onboarding', arguments: correo)──►  un String simp
 Los diseños están en `mockups/`.
 
 **Lo importante:** el `MusicProfile` es un solo objeto que se va llenando. Cada paso
-lo recibe, le agrega lo suyo con `copyWith` y lo reporta hacia arriba. Cuando llega a
+lo recibe, le agrega lo suyo y lo reporta hacia arriba. Cuando llega a
 `MainScreen`, ya trae todo lo que el usuario respondió.
 
 Fíjate en que el proyecto usa la convención Screen/Page **dos veces**: la
@@ -60,25 +59,20 @@ con colores: tu trabajo es **ensamblarlos** en pantallas y cablear la navegació
 | `ProfileHeader` | Avatar con la inicial + nombre + @username |
 | `SectionTitle` | Título de sección |
 
-### Pantallas de ejemplo, ya resueltas
+### Pantallas ya resueltas
 
+- **`lib/screens/components_gallery_screen.dart`** — la pantalla que ves al correr el
+  proyecto por primera vez. Muestra los 13 componentes funcionando, uno debajo del
+  otro, para que sepas con qué cuentas. Deja de ser la pantalla inicial en cuanto
+  registres las rutas.
 - **`lib/screens/login_screen.dart`** — cómo una Screen guarda lo que escribe el
   usuario y manda un dato a la siguiente pantalla.
-- **`lib/screens/onboarding_screen.dart`** — **el molde de Screen anfitriona**. Hostea
-  cuatro Pages, guarda el índice y el perfil, y las Pages le reportan con un callback.
-  Es exactamente lo que vas a replicar en `MainScreen`.
-- **`lib/pages/step1_page.dart`** — **el molde de paso**. El patrón que vas a repetir
-  en los pasos 2 y 3: RECIBIR → COMPLETAR → REPORTAR.
-- **`lib/pages/home_page.dart`** — el molde de una Page de contenido.
 
 ### Modelo
 
-`lib/models/music_profile.dart` ya trae el método `copyWith`, que es el que te
-permite agregarle datos al perfil sin volver a escribirlos todos:
-
-```dart
-final updated = profile.copyWith(favoriteArtist: 'Bad Bunny', mood: 'Chill');
-```
+`lib/models/music_profile.dart` viene vacío: **el modelo lo diseñas tú**. Tiene que
+guardar todo lo que el usuario llena en los tres pasos del onboarding, más el correo
+que llega del login. Cómo lo modeles es decisión tuya.
 
 ## 3. Screen vs Page
 
@@ -107,15 +101,15 @@ sepas si vas bien.
 
 | Parte | Tiempo | Archivo | Qué haces |
 |---|---|---|---|
-| 0 | 0:00–0:10 | — | Corre la app. Recorre `lib/components/`. Lee `onboarding_screen.dart` y `step1_page.dart`. |
+| 0 | 0:00–0:10 | — | Corre la app: verás la galería de componentes. Léela y lee `login_screen.dart`. |
 | 1 | 0:10–0:15 | `main.dart` | Registra las 4 rutas |
-| 2 | 0:15–0:35 | `pages/step2_page.dart` | Artista favorito + los 3 botones de mood |
-| 3 | 0:35–0:50 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
-| 4 | 0:50–1:00 | `pages/summary_page.dart` | Las 6 filas + el botón final |
-| 5 | 1:00–1:20 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
-| 6 | 1:20–1:35 | `pages/playlist_page.dart`, `pages/profile_page.dart` | Las otras dos Pages + "Cerrar sesión" |
-| 7 | 1:35–1:50 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
-| 8 | 1:50–2:00 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
+| 2 | 0:15–0:50 | `models/`, `screens/onboarding_screen.dart`, `pages/step1_page.dart`, `pages/step2_page.dart` | El modelo, la Screen anfitriona y los dos primeros pasos |
+| 3 | 0:50–1:05 | `pages/step3_page.dart` | Playlist + URL de portada + "Previsualizar" |
+| 4 | 1:05–1:15 | `pages/summary_page.dart` | Las 6 filas + el botón final |
+| 5 | 1:15–1:35 | `screens/main_screen.dart` | La `AppTopBar` + el `BottomNavigationBar` de 3 tabs |
+| 6 | 1:35–1:55 | `pages/home_page.dart`, `pages/playlist_page.dart`, `pages/profile_page.dart` | Las tres Pages de los tabs + "Cerrar sesión" |
+| 7 | 1:55–2:10 | `screens/edit_profile_screen.dart` | Devolver un dato con `pop` |
+| 8 | 2:10–2:20 | `components/labeled_text_field.dart` | **El arreglo** + la reflexión |
 
 ### ⚠️ Aviso sobre la Parte 2
 
@@ -161,10 +155,27 @@ Son solo cuatro rutas porque los tres pasos y el resumen son Pages, no Screens.
 Mientras no hagas esto, el botón "Entrar" del login falla: navega a una ruta que
 todavía no existe.
 
-### Parte 2 — `lib/pages/step2_page.dart`
+### Parte 2 — el modelo, la `OnboardingScreen` y los dos primeros pasos
 
-Molde: `step1_page.dart`. Mockup: `mockups/03-paso2.png`.
-Es una Page: **sin `Scaffold` y sin AppBar** — esos son de `OnboardingScreen`.
+Archivos: `lib/models/music_profile.dart`, `lib/screens/onboarding_screen.dart`,
+`lib/pages/step1_page.dart` y `lib/pages/step2_page.dart`.
+Mockups: `mockups/02-paso1.png` y `mockups/03-paso2.png`.
+
+**El modelo.** Construye una clase `MusicProfile` que modele todo lo que se llena en
+los tres pasos del onboarding. El correo llega del login.
+
+**La `OnboardingScreen`.** Es la Screen que hostea las cuatro Pages del onboarding.
+Guarda en qué paso va y el perfil que se está llenando, muestra la Page que
+corresponda y le pasa a cada una lo que necesita. Las Pages le reportan de vuelta lo
+que el usuario escribió. Al terminar el resumen, entra a la app borrando el historial.
+
+Las cuatro Pages son Pages: **sin `Scaffold` y sin AppBar** — esos son de la Screen.
+
+**`Step1Page`** pide el nombre completo y el nombre de usuario, con dos
+`LabeledTextField`, un `StepHeader` de paso 1 y un `PrimaryButton` "Continuar". Como el
+correo llega del login, es este paso el que crea el perfil.
+
+**`Step2Page`**:
 
 1. Un `StepHeader` con `step: 2`, título "¿Qué te mueve?" y subtítulo
    "Con esto armamos tus recomendaciones".
@@ -173,8 +184,8 @@ Es una Page: **sin `Scaffold` y sin AppBar** — esos son de `OnboardingScreen`.
    "Enfoque". (Un `Row` también sirve, pero en pantallas angostas los tres botones
    no caben en una línea y se desborda.) Solo uno puede estar seleccionado a la vez:
    guarda cuál en un campo del State y actualízalo con `setState`.
-4. Un `PrimaryButton` "Continuar" que agregue el artista y el mood a
-   `widget.profile` con `copyWith` y entregue el resultado a `widget.onContinue`.
+4. Un `PrimaryButton` "Continuar" que guarde el artista y el mood en el perfil, y lo
+   reporte a la Screen.
 
 ⚠️ Al tocar un botón de mood se borra el artista que acabas de escribir.
 **No lo arregles todavía.** Anota cuándo pasa. Se resuelve en la parte 8.
@@ -192,8 +203,8 @@ Mockup: `mockups/04-paso3.png`. Es una Page, y su raíz es un
 4. Un `SecondaryButton` "Previsualizar" que muestre esa imagen en un
    `PlaylistCover` de `size: 180`, centrado. Para que la portada cambie tienes que
    guardar la URL en un campo del State y llamar `setState`.
-5. Un `PrimaryButton` "Continuar" que agregue el nombre y la portada con `copyWith`
-   y entregue el resultado a `widget.onContinue`.
+5. Un `PrimaryButton` "Continuar" que guarde el nombre y la portada en el perfil, y lo
+   reporte a la Screen.
 
 Si la URL no carga, `PlaylistCover` ya muestra un icono de nota musical: no tienes
 que manejar ese error.
@@ -271,8 +282,7 @@ AppBar "Editar perfil" y un botón "Guardar".
 1. Recibe el `MusicProfile` actual con `ModalRoute`.
 2. Dos `LabeledTextField`: "Nombre completo" y "Nombre de usuario", usando los
    valores actuales como hint.
-3. Un `PrimaryButton` "Guardar" que arme el perfil actualizado con `copyWith` y lo
-   devuelva: `Navigator.pop(context, updatedProfile);`
+3. Un `PrimaryButton` "Guardar" que arme el perfil actualizado y lo devuelva: `Navigator.pop(context, updatedProfile);`
 
 El segundo argumento de `pop` es el valor de retorno. Del otro lado, `MainScreen`
 lo espera con `await`. Para guardarlo necesita un campo que empieza en `null` y le
@@ -354,7 +364,7 @@ Responde en máximo 10 líneas:
 | Criterio | Pts |
 |---|---|
 | Las 4 rutas registradas, `initialRoute` correcto, sin `home:` | 10 |
-| Los pasos 2 y 3 reciben el perfil, lo completan con `copyWith` y lo reportan con `onContinue` | 20 |
+| El `MusicProfile` modela los datos de los tres pasos, y cada paso lo completa y lo reporta | 20 |
 | "Previsualizar" funcionando con `setState` + `PlaylistCover` | 10 |
 | `SummaryPage` sin `Scaffold`, y `pushNamedAndRemoveUntil` dejando `MainScreen` sin flecha de retroceso | 10 |
 | `MainScreen` con `AppTopBar` y `BottomNavigationBar` de 3 items funcional | 15 |

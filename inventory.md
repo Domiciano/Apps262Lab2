@@ -1,10 +1,12 @@
-# Inventario — rama `solution` (proyecto terminado)
+# Inventario — rama `main` (versión del estudiante)
 
-Todo lo que aparece en el código de la solución.
+Lo que hay en el proyecto de partida y lo que vas a necesitar para completarlo.
 
 ---
 
 ## 1. Componentes (`lib/components/`)
+
+Los 13 vienen hechos. Tu trabajo es ensamblarlos.
 
 | Componente | Para qué sirve |
 |---|---|
@@ -24,48 +26,54 @@ Todo lo que aparece en el código de la solución.
 
 ## 2. Screens (`lib/screens/`)
 
-Las cuatro tienen `Scaffold`. No hay ninguno más en el proyecto.
-
-- `LoginScreen`
-- `OnboardingScreen` — hostea las 4 Pages del onboarding
-- `MainScreen` — hostea las 3 Pages de los tabs
-- `EditProfileScreen`
+| Screen | Estado |
+|---|---|
+| `ComponentsGalleryScreen` | ✅ dada — galería de los 13 componentes |
+| `LoginScreen` | ✅ dada |
+| `OnboardingScreen` | ⬜ la haces tú |
+| `MainScreen` | ⬜ la haces tú |
+| `EditProfileScreen` | ⬜ la haces tú |
 
 ## 3. Pages (`lib/pages/`)
 
-Ninguna tiene `Scaffold`.
+| Page | Hosteada por | Estado |
+|---|---|---|
+| `Step1Page` | `OnboardingScreen` | ⬜ la haces tú |
+| `Step2Page` | `OnboardingScreen` | ⬜ la haces tú |
+| `Step3Page` | `OnboardingScreen` | ⬜ la haces tú |
+| `SummaryPage` | `OnboardingScreen` | ⬜ la haces tú |
+| `HomePage` | `MainScreen` | ⬜ la haces tú |
+| `PlaylistPage` | `MainScreen` | ⬜ la haces tú |
+| `ProfilePage` | `MainScreen` | ⬜ la haces tú |
 
-| Page | Hosteada por |
-|---|---|
-| `Step1Page` | `OnboardingScreen` |
-| `Step2Page` | `OnboardingScreen` |
-| `Step3Page` | `OnboardingScreen` |
-| `SummaryPage` | `OnboardingScreen` |
-| `HomePage` | `MainScreen` |
-| `PlaylistPage` | `MainScreen` |
-| `ProfilePage` | `MainScreen` |
+## 4. Widgets de Flutter que ya aparecen en el código dado
 
-## 4. Widgets de Flutter
+**Estructura de pantalla:** `MaterialApp`, `Scaffold`, `AppBar`, `SafeArea`, `SnackBar`
 
-**Estructura de pantalla:** `MaterialApp`, `Scaffold`, `AppBar`,
-`BottomNavigationBar`, `BottomNavigationBarItem`, `SafeArea`, `SnackBar`
-
-**Layout:** `Column`, `Row`, `Wrap`, `Center`, `Align`, `Padding`, `SizedBox`,
-`Spacer`, `Expanded`, `Container`, `SingleChildScrollView`
+**Layout:** `Column`, `Row`, `Center`, `Align`, `Padding`, `SizedBox`, `Spacer`,
+`Expanded`, `Container`, `SingleChildScrollView`
 
 **Contenido:** `Text`, `Icon`, `Image` (`Image.network`)
 
 **Entrada del usuario:** `TextField`, `ElevatedButton`, `OutlinedButton`,
 `TextButton`, `IconButton`
 
-## 5. Tipos de datos
+## 5. Widgets de Flutter que vas a necesitar tú
+
+| Widget | Dónde |
+|---|---|
+| `BottomNavigationBar` | `MainScreen` |
+| `BottomNavigationBarItem` | `MainScreen`, tres de estos |
+| `Wrap` | `Step2Page`, para los tres botones de mood |
+
+## 6. Tipos de datos
 
 ### Básicos de Dart
 
 | Tipo | Dónde aparece |
 |---|---|
 | `String` | casi todos los campos del perfil y de los componentes |
-| `int` | `step` de `StepHeader`, `_currentIndex` de `MainScreen`, `_currentStep` de `OnboardingScreen` |
+| `int` | `step` de `StepHeader`, `_currentIndex` de `MainScreen` |
 | `double` | `size` de `PlaylistCover` y `PlaylistHero` |
 | `bool` | `isPassword` de `LabeledTextField`, `isSelected` de `MoodButton`, `fullWidth` de `SecondaryButton` |
 | `void` | retorno de los métodos que no devuelven nada |
@@ -104,13 +112,13 @@ El `?` significa "puede venir sin valor".
 |---|---|
 | `String?` | `url` de `PlaylistCover`, `coverUrl` de `PlaylistCard` y `PlaylistHero` |
 | `IconData?` | `icon` de `LabeledTextField`, `icon` de `PrimaryButton` |
-| `MusicProfile?` | `_editedProfile` de `MainScreen` y `_profile` de `OnboardingScreen` — empiezan en `null` y le ganan al argumento original cuando se llenan |
+| `MusicProfile?` | `_editedProfile` de `MainScreen` — empieza en `null` |
 
 ### Del proyecto
 
 | Tipo | Qué es |
 |---|---|
-| `MusicProfile` | el modelo que se va llenando durante el onboarding, con `copyWith` |
+| `MusicProfile` | el modelo del onboarding — **viene vacío, lo diseña usted** |
 
 ### De Flutter
 
@@ -123,4 +131,4 @@ El `?` significa "puede venir sin valor".
 | `Color` / `IconData` | colores de `AppColors` e iconos de `Icons` |
 | `Size` | lo devuelve `preferredSize` de `AppTopBar` |
 | `PreferredSizeWidget` | lo implementa `AppTopBar` para poder ir en el `appBar` del `Scaffold` |
-| `Future<void>` | lo devuelve `_editProfile`, el método `async` que espera el resultado del editor |
+| `Future<void>` | lo devuelve el método `async` que espera el resultado del editor |
