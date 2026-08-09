@@ -14,6 +14,27 @@ import '../components/secondary_button.dart';
 import '../components/section_title.dart';
 import '../components/step_header.dart';
 
+/// The label above each demo. It is not one of the components: it only names
+/// the one shown right below.
+class _Nombre extends StatelessWidget {
+  const _Nombre(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        color: Color(0xFF1DB954),
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.6,
+      ),
+    );
+  }
+}
+
 /// Gallery of every component the lab gives you, so you can see them running
 /// before building anything. It is not part of the app: once you register the
 /// routes it stops being the initial screen.
@@ -31,7 +52,12 @@ class ComponentsGalleryScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SectionTitle(text: 'StepHeader'),
+            const _Nombre('SectionTitle'),
+            const SizedBox(height: 12),
+            const SectionTitle(text: 'Basado en tus gustos'),
+            const SizedBox(height: 32),
+
+            const _Nombre('StepHeader'),
             const SizedBox(height: 12),
             const StepHeader(
               step: 1,
@@ -40,7 +66,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'LabeledTextField'),
+            const _Nombre('LabeledTextField'),
             const SizedBox(height: 12),
             LabeledTextField(
               label: 'Nombre completo',
@@ -61,7 +87,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
 
-            const SectionTitle(text: 'MoodButton'),
+            const _Nombre('MoodButton'),
             const SizedBox(height: 12),
             Wrap(
               spacing: 12,
@@ -74,7 +100,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'PrimaryButton'),
+            const _Nombre('PrimaryButton'),
             const SizedBox(height: 12),
             PrimaryButton(text: 'Continuar', onPressed: () {}),
             const SizedBox(height: 12),
@@ -85,7 +111,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'SecondaryButton'),
+            const _Nombre('SecondaryButton'),
             const SizedBox(height: 12),
             SecondaryButton(text: 'Previsualizar', onPressed: () {}),
             const SizedBox(height: 12),
@@ -96,14 +122,14 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'InfoRow'),
+            const _Nombre('InfoRow'),
             const SizedBox(height: 12),
             const InfoRow(label: 'Correo', value: 'mzamudio@icesi.edu.co'),
             const InfoRow(label: 'Mood', value: 'Chill'),
             const InfoRow(label: 'Sin valor', value: ''),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'HighlightCard'),
+            const _Nombre('HighlightCard'),
             const SizedBox(height: 12),
             const HighlightCard(
               title: 'Radio Karol G',
@@ -111,7 +137,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'PlaylistCover'),
+            const _Nombre('PlaylistCover'),
             const SizedBox(height: 12),
             const Row(
               children: [
@@ -127,7 +153,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'PlaylistCard'),
+            const _Nombre('PlaylistCard'),
             const SizedBox(height: 12),
             const PlaylistCard(
               name: 'Chill Vibes Songs',
@@ -136,7 +162,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'PlaylistHero'),
+            const _Nombre('PlaylistHero'),
             const SizedBox(height: 12),
             const PlaylistHero(
               name: 'Chill Vibes Songs',
@@ -145,7 +171,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'ProfileHeader'),
+            const _Nombre('ProfileHeader'),
             const SizedBox(height: 12),
             const ProfileHeader(
               name: 'María Alejandra Zamudio',
@@ -153,7 +179,7 @@ class ComponentsGalleryScreen extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            const SectionTitle(text: 'AppTopBar'),
+            const _Nombre('AppTopBar'),
             const SizedBox(height: 12),
             const Text(
               'Es la barra de arriba de esta misma pantalla. Va en el appBar '
