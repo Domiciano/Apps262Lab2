@@ -24,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    Navigator.pushNamed(context, '/onboarding', arguments: _email);
+    Navigator.pushNamed(context, '/onboarding');
   }
 
   @override

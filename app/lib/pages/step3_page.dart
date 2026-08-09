@@ -1,17 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../models/music_profile.dart';
-
 /// Onboarding step 3: playlist name and cover. TODO part 3.
 class Step3Page extends StatefulWidget {
-  const Step3Page({
-    super.key,
-    required this.profile,
-    required this.onContinue,
-  });
-
-  final MusicProfile profile;
-  final Function(MusicProfile) onContinue;
+  const Step3Page({super.key});
 
   @override
   State<Step3Page> createState() => _Step3PageState();

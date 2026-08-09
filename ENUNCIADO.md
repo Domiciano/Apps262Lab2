@@ -218,7 +218,8 @@ Puede ser `StatelessWidget`: no tiene nada que recordar.
    el subtítulo "Puedes cambiar esto después en tu perfil".
 2. Seis `InfoRow`, uno por campo del perfil: Correo, Nombre, Usuario, Artista
    favorito, Mood y Playlist.
-3. Un `PrimaryButton` "Empezar a escuchar" cuyo `onPressed` sea `onStart`.
+3. Un `PrimaryButton` "Empezar a escuchar" que le avise a la Screen que hay que
+   entrar a la app.
 
 ⚠️ Esta Page **no navega**. Mira quién lo hace: el método `_start` de
 `onboarding_screen.dart`. El onboarding terminó y el usuario no debe poder
@@ -266,13 +267,11 @@ Sin título: el `AppTopBar` de `MainScreen` ya muestra "Tu playlist".
 
 1. Un `ProfileHeader` con `profile.name` y `profile.username`.
 2. Cuatro `InfoRow`: "Correo", "Artista favorito", "Mood" y "Playlist".
-3. Un `SecondaryButton` "Editar perfil" con `fullWidth: true`, cuyo `onPressed`
-   sea `onEdit`.
-4. Debajo, otro `SecondaryButton` "Cerrar sesión" con `fullWidth: true`, cuyo
-   `onPressed` sea `onSignOut`.
+3. Un `SecondaryButton` "Editar perfil" con `fullWidth: true`.
+4. Debajo, otro `SecondaryButton` "Cerrar sesión" con `fullWidth: true`.
 
-Fíjate en que esta Page tampoco navega: recibe `onEdit` y `onSignOut` y los llama.
-Quien navega es `MainScreen`.
+Fíjate en que esta Page tampoco navega: solo avisa que se pulsó cada botón. Quien
+navega es `MainScreen`.
 
 ### Parte 7 — `lib/screens/edit_profile_screen.dart` + el `await` en `MainScreen`
 
@@ -318,7 +317,7 @@ Dos trampas de ese método:
 - Si el usuario se devuelve con la flecha en vez de guardar, llega `null`. Por eso
   se pregunta antes de tocar el estado.
 
-`MainScreen` también le pasa a `ProfilePage` un `onSignOut`, que vuelve al login
+`MainScreen` también tiene que atender el cierre de sesión, que vuelve al login
 borrando todo el historial — el mismo `pushNamedAndRemoveUntil` del resumen, pero en
 sentido contrario:
 

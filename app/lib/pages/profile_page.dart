@@ -1,19 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../models/music_profile.dart';
-
 /// Page of the Perfil tab. TODO part 6.
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({
-    super.key,
-    required this.profile,
-    required this.onEdit,
-    required this.onSignOut,
-  });
-
-  final MusicProfile profile;
-  final Function() onEdit;
-  final Function() onSignOut;
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
