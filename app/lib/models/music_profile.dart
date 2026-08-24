@@ -2,4 +2,10 @@
 ///
 /// It has to model everything the user fills in during the three steps, plus
 /// the email that comes from the login. How you model it is up to you.
-class MusicProfile {}
+class MusicProfile {
+  String name;
+  String username;
+  String favArtist;
+
+  MusicProfile({this.name = "", this.username = "", this.favArtist = ""});
+}
